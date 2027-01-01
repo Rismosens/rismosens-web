@@ -719,7 +719,7 @@ page({
   desc: 'Snerydning, saltning og grusning i Vordingborg, Nyråd, Ørslev, Præstø og på Møn. Parcelhus fra 1.000 kr. Abonnement til virksomheder og boligforeninger. Beredskab døgnet rundt.',
   crumbs: [['Vintertjeneste', '/vintertjeneste/']],
   schema: [{ '@type': 'Service', name: 'Snerydning og glatførebekæmpelse', provider: { '@id': SITE + '/#virksomhed' }, areaServed: AREAS }],
-  body: `${head({ crumbs: [['Vintertjeneste', '/vintertjeneste/']], eyebrow: 'Vintertjeneste · 1. november – 31. marts', eIco: 'snow', h1: 'Når sneen falder, <span class="hl">er vi kørt.</span>', lead: 'Snerydning og glatførebekæmpelse for parcelhuse, virksomheder og boligforeninger i Vordingborg, Nyråd, Ørslev, Præstø og på Møn. Beredskab døgnet rundt i hele vintersæsonen.', art: ico('snow') })}
+  body: `${head({ crumbs: [['Vintertjeneste', '/vintertjeneste/']], eyebrow: 'Vintertjeneste · 1. november – 31. marts', eIco: 'snow', h1: 'Når sneen falder, <span class="hl">rykker vi ud.</span>', lead: 'Snerydning og glatførebekæmpelse for parcelhuse, virksomheder og boligforeninger i Vordingborg, Nyråd, Ørslev, Præstø og på Møn. Beredskab døgnet rundt i hele vintersæsonen.', art: ico('snow') })}
 <section class="trust"><div class="wrap">
   <div>${ico('bolt')}<span><b>Hurtig udrykning</b>Klar, når sneen falder</span></div>
   <div>${ico('wrench')}<span><b>Driftssikker maskine</b>Honda ATV med 150 cm plov</span></div>
