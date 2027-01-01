@@ -66,7 +66,9 @@ const I = {
   plus: 'M12 5v14M5 12h14',
 };
 const ico = (n, cls = '') => `<svg class="ico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
-const logo = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2l19 7v14c0 11-7.6 19-19 23C12.6 42 5 34 5 23V9l19-7z" fill="#0d2a1b" stroke="#0b1a11" stroke-width="2.5"/><path d="M24 7l14 5.2V23c0 8.3-5.6 14.4-14 17.8C15.6 37.4 10 31.300 10 23V12.2L24 7z" fill="#ffd31a"/><path d="M17 33V15h8.4c3.8 0 6.2 2.1 6.2 5.4 0 2.5-1.4 4.3-3.7 5L32 33h-4.2l-3.6-7H21v7h-4zm4-10.3h3.9c1.7 0 2.7-.8 2.7-2.2s-1-2.2-2.7-2.2H21v4.4z" fill="#0b1a11"/></svg>';
+// Logo: firkantet mærke (rotten) til header/favicon og det fulde skilt til footer, Om os m.m.
+const logo = '<img class="mark" src="/assets/logo/mark-128.webp" srcset="/assets/logo/mark-128.webp 1x, /assets/logo/mark-256.webp 2x" alt="" width="52" height="52">';
+const badge = (w = 200, cls = '') => `<img class="logo-badge${cls ? ' ' + cls : ''}" src="/assets/logo/badge-320.webp" srcset="/assets/logo/badge-160.webp 160w, /assets/logo/badge-320.webp 320w, /assets/logo/badge-640.webp 640w" sizes="${w}px" alt="Rismosens Pest Control – din autoriserede skadedyrsbekæmper" width="${w}" height="${Math.round(w * 1.1)}" loading="lazy" decoding="async">`;
 const grass = '<svg class="grass" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 24V14' + Array.from({ length: 92 }, (_, i) => `l${i % 2 ? 12 : 14} ${i % 2 ? 11 + (i % 3) : -(10 + (i % 5))}`).join('') + 'V24z"/></svg>';
 const seal = (txt, ring = 'AUTORISERET SKADEDYRSBEKÆMPER • RISMOSENS PEST CONTROL • ') => `<div class="seal" aria-hidden="true"><svg viewBox="0 0 200 200"><path fill="#ffd31a" stroke="#0b1a11" stroke-width="4" d="${Array.from({ length: 40 }, (_, i) => { const a = i / 40 * Math.PI * 2, r = i % 2 ? 90 : 97; return `${i ? 'L' : 'M'}${(100 + r * Math.cos(a)).toFixed(1)} ${(100 + r * Math.sin(a)).toFixed(1)}`; }).join('')}Z"/><circle cx="100" cy="100" r="58" fill="none" stroke="#0b1a11" stroke-width="2.5" stroke-dasharray="3 5"/><defs><path id="sp" d="M100 100m-70 0a70 70 0 1 1 140 0a70 70 0 1 1-140 0"/></defs><text font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="13.5" letter-spacing="1.8" fill="#0b1a11"><textPath href="#sp">${ring}</textPath></text></svg><b>${txt}</b></div>`;
 
@@ -111,7 +113,7 @@ const NAV = [['/skadedyrsbekaempelse/', 'Skadedyr'], ['/giftfri-metode/', 'Uden 
 const business = {
   '@type': 'LocalBusiness', '@id': SITE + '/#virksomhed', name: 'Rismosens Pest Control',
   description: 'Autoriseret skadedyrsbekæmper i Vordingborg og på Sydsjælland. Bekæmpelse af rotter, mus, hvepse, muldvarpe, myrer og husmår – uden gift i naturen eller vandmiljøet.',
-  url: SITE + '/', telephone: '+4550501495', email: MAIL, vatID: 'DK' + CVR, image: SITE + '/assets/img/og.jpg', priceRange: '800–8.000 kr.',
+  url: SITE + '/', telephone: '+4550501495', email: MAIL, vatID: 'DK' + CVR, image: SITE + '/assets/img/og.jpg', logo: SITE + '/assets/logo/badge.png', priceRange: '800–8.000 kr.',
     address: { '@type': 'PostalAddress', addressLocality: 'Vordingborg', addressRegion: 'Sjælland', addressCountry: 'DK' },
   areaServed: [...AREAS, 'Sydsjælland'].map(n => ({ '@type': 'Place', name: n })),
   knowsAbout: ['Rottebekæmpelse', 'Musebekæmpelse', 'Hvepsebo', 'Muldvarpebekæmpelse', 'Myrebekæmpelse', 'Husmår', 'Naturpleje', 'Snerydning'],
@@ -143,7 +145,8 @@ function layout({ path, title, desc, body, schema = [], crumbs }) {
 <meta name="twitter:card" content="summary_large_image">
 <meta name="geo.region" content="DK-85">
 <meta name="geo.placename" content="Vordingborg">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
@@ -172,6 +175,7 @@ ${body}
       <p>Ring eller skriv, og fortæl, hvad du ser og hører. Så får du en ærlig vurdering og en klar pris, før arbejdet går i gang.</p>
     </div>
     <div class="right">
+      ${badge(120, 'cta-logo')}
       <a class="tel" href="${TEL_HREF}">${ico('phone')}${TEL}</a><br>
       <a class="mail" href="mailto:${MAIL}">${MAIL}</a>
     </div>
@@ -181,7 +185,7 @@ ${body}
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="brand" href="/">${logo}<div><b>Rismosens <i>Pest Control</i></b><span>Autoriseret skadedyrsbekæmper</span></div></a>
+        <a href="/" aria-label="Rismosens Pest Control – forside">${badge(150)}</a>
         <p style="margin-top:1.2rem;max-width:22rem">Autoriseret skadedyrsbekæmper i Vordingborg og på Sydsjælland. Fra skadedyr til naturpleje – uden gift i naturen eller vandmiljøet.</p>
       </div>
       <div><h4>Skadedyr</h4><ul>${pests.map(p => `<li><a href="/${p.slug}/">${p.nav}</a></li>`).join('')}</ul></div>
@@ -204,7 +208,7 @@ ${body}
 const pages = [];
 const page = p => pages.push(p);
 const crumbsHtml = (c) => `<nav class="crumbs" aria-label="Brødkrumme"><a href="/">Forside</a>${c.map(([n, p], i) => i === c.length - 1 ? ` / <span>${n}</span>` : ` / <a href="${p}">${n}</a>`).join('')}</nav>`;
-const head = ({ crumbs, eyebrow, eIco = 'shield', h1, lead, art }) => `<section class="page-head"><div class="wrap"><div>${crumbsHtml(crumbs)}<p class="eyebrow">${ico(eIco)}${eyebrow}</p><h1>${h1}</h1><p class="lead">${lead}</p><div class="cta-row"><a class="btn btn-y" href="${TEL_HREF}">${ico('phone')}Ring ${TEL}</a><a class="btn btn-ghost" href="/kontakt/">${ico('mail')}Skriv til os</a></div></div>${art ? `<div class="ph-ill">${art}</div>` : ''}</div></section>`;
+const head = ({ crumbs, eyebrow, eIco = 'shield', h1, lead, art, logoArt }) => `<section class="page-head"><div class="wrap"><div>${crumbsHtml(crumbs)}<p class="eyebrow">${ico(eIco)}${eyebrow}</p><h1>${h1}</h1><p class="lead">${lead}</p><div class="cta-row"><a class="btn btn-y" href="${TEL_HREF}">${ico('phone')}Ring ${TEL}</a><a class="btn btn-ghost" href="/kontakt/">${ico('mail')}Skriv til os</a></div></div>${logoArt ? `<div class="ph-logo">${badge(260)}</div>` : art ? `<div class="ph-ill">${art}</div>` : ''}</div></section>`;
 const faqHtml = (faq) => `<div class="faq">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
 const faqSchema = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
 const callBox = (t = 'Brug for hjælp nu?') => `<div class="box dk"><h3>${t}</h3><p class="small" style="opacity:.85">Ring til os – du får en ærlig vurdering og en pris, før arbejdet begynder.</p><a class="btn btn-y" href="${TEL_HREF}">${ico('phone')}${TEL}</a><a class="btn btn-o" href="/kontakt/">${ico('mail')}Send en besked</a></div>`;
@@ -396,7 +400,7 @@ page({
     <figure class="hero-photo">
       ${seal('Ingen<br>gift i<br>naturen')}
       ${IMG.hero({ eager: true, sizes: '(max-width:900px) 90vw, 40vw' })}
-      <div class="float">${ico('badge')}<div><b>Autoriseret</b>skadedyrsbekæmper – lokalt på Sydsjælland</div></div>
+      <div class="float">${logo}<div><b>Autoriseret</b>skadedyrsbekæmper – lokalt på Sydsjælland</div></div>
     </figure>
   </div>
 </section>
@@ -755,7 +759,7 @@ page({
   path: '/om-os/', title: 'Om os | Rismosens Pest Control',
   desc: 'Rismosens Pest Control er autoriseret skadedyrsbekæmper, S2-autoriseret og dronepilot. Lokalt i Vordingborg og på Sydsjælland – og overbevist om, at gift ikke hører hjemme i naturen.',
   crumbs: [['Om os', '/om-os/']],
-  body: `${head({ crumbs: [['Om os', '/om-os/']], eyebrow: 'Om os', eIco: 'heart', h1: 'Rismosens Pest Control. <span class="hl">Det er os, du får fat i.</span>', lead: 'Rismosens Pest Control er et lille, lokalt firma. Det betyder, at den, der tager telefonen, også er den, der kommer – og den, der står inde for arbejdet bagefter.', art: ico('badge') })}
+  body: `${head({ crumbs: [['Om os', '/om-os/']], eyebrow: 'Om os', eIco: 'heart', h1: 'Rismosens Pest Control. <span class="hl">Det er os, du får fat i.</span>', logoArt: true, lead: 'Rismosens Pest Control er et lille, lokalt firma. Det betyder, at den, der tager telefonen, også er den, der kommer – og den, der står inde for arbejdet bagefter.' })}
 <section><div class="wrap split top">
   <figure class="photo g">${IMG.portraet({ eager: true })}</figure>
   <div class="prose">
@@ -787,7 +791,7 @@ page({
   path: '/kontakt/', title: 'Kontakt – ring 50 50 14 95 | Rismosens Pest Control',
   desc: 'Kontakt Rismosens Pest Control på telefon 50 50 14 95 eller rismosen@gmail.com. Autoriseret skadedyrsbekæmper i Vordingborg, Præstø, Møn og på Sydsjælland.',
   crumbs: [['Kontakt', '/kontakt/']],
-  body: `${head({ crumbs: [['Kontakt', '/kontakt/']], eyebrow: 'Kontakt', eIco: 'phone', h1: 'Ring i dag – <span class="hl">vi hjælper året rundt.</span>', lead: 'Det hurtigste er at ringe. Fanger du os ikke, er vi sikkert ude hos en kunde – læg en besked eller skriv, så vender vi tilbage.', art: ico('phone') })}
+  body: `${head({ crumbs: [['Kontakt', '/kontakt/']], eyebrow: 'Kontakt', eIco: 'phone', h1: 'Ring i dag – <span class="hl">vi hjælper året rundt.</span>', lead: 'Det hurtigste er at ringe. Fanger du os ikke, er vi sikkert ude hos en kunde – læg en besked eller skriv, så vender vi tilbage.', logoArt: true })}
 <section><div class="wrap split top">
   <div>
     <figure class="photo" style="max-width:24rem">${IMG.telefon({ sizes: '(max-width:860px) 90vw, 24rem' })}</figure>
@@ -837,7 +841,6 @@ for (const p of pages) {
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter(p => !p.noindex).map(p => `  <url><loc>${SITE}${p.path}</loc><lastmod>${today}</lastmod><priority>${p.path === '/' ? '1.0' : '0.8'}</priority></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
-writeFileSync(join(out, 'favicon.svg'), logo.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ''));
 // Beregnerne ligger nu på de sider, de handler om
 writeFileSync(join(out, '_redirects'), `/beregnere/ /skadedyrsbekaempelse/ 301\n/beregnere /skadedyrsbekaempelse/ 301\n/om-jes/ /om-os/ 301\n/om-jes /om-os/ 301\n`);
 console.log(`Byggede ${pages.length} sider til dist/`);

@@ -415,3 +415,14 @@ h1,h2{line-height:1.08}
 .hl{padding:0 .14em;line-height:1}
 .topbar span{white-space:nowrap}
 .topbar .l{min-width:0;overflow:hidden}
+/* Logo */
+.brand .mark{width:52px;height:52px;flex:none;border-radius:12px;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.25))}
+@media(max-width:520px){.brand .mark{width:44px;height:44px}}
+.logo-badge{display:block;height:auto;filter:drop-shadow(5px 6px 0 rgba(0,0,0,.45))}
+.site-foot .logo-badge{width:150px}
+.page-head .ph-logo .logo-badge{width:clamp(11rem,20vw,16.5rem);transform:rotate(3deg)}
+@media(max-width:800px){.page-head .ph-logo{display:none}}
+.float .mark{width:2.6rem;height:2.6rem;flex:none}
+.cta .right{display:flex;flex-direction:column;align-items:flex-end}
+.cta .cta-logo{width:120px;margin-bottom:.9rem;transform:rotate(-3deg)}
+@media(max-width:800px){.cta .cta-logo{display:none}.cta .right{align-items:flex-start}}
