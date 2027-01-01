@@ -433,11 +433,16 @@ ${quickForm}
 });
 
 /* ---------- Skadedyr: oversigt + undersider ---------- */
+// Film i sidehovedet: fire korte scener med forskellige skadedyr, i sløjfe.
+const pestFilm = `<figure class="film"><video autoplay muted loop playsinline preload="metadata" poster="/assets/video/skadedyrsfilm.jpg" width="1280" height="720" aria-label="Film: rotter, hvepse, muldvarpe og husmår"><source src="/assets/video/skadedyrsfilm.webm" type="video/webm"><source src="/assets/video/skadedyrsfilm.mp4" type="video/mp4"></video>
+  <figcaption class="sr">Rotter på loftet og i væggene, hvepse under tagudhænget, muldvarpe i græsplænen og husmår på taget om natten.</figcaption>
+</figure>`;
+
 page({
   path: '/skadedyrsbekaempelse/', title: 'Skadedyrsbekæmpelse på Sydsjælland | Rismosens Pest Control',
   desc: 'Professionel skadedyrsbekæmpelse i Vordingborg, Præstø og på Møn: rotter, mus, hvepse, muldvarpe, mosegrise, myrer, husmår, duer og egeprocessionsspinder.',
   crumbs: [['Skadedyrsbekæmpelse', '/skadedyrsbekaempelse/']],
-  body: `${head({ crumbs: [['Skadedyrsbekæmpelse', '/skadedyrsbekaempelse/']], eyebrow: 'Skadedyrsbekæmpelse', eIco: 'target', h1: 'Alle skadedyr. <span class="hl">Én telefon.</span>', lead: 'Uanset om du er privat boligejer, landmand, virksomhed eller sommerhusejer, får du hurtig udrykning, professionel rådgivning og en løsning, der holder.', art: ill('rotte', 512) })}
+  body: `${head({ crumbs: [['Skadedyrsbekæmpelse', '/skadedyrsbekaempelse/']], eyebrow: 'Skadedyrsbekæmpelse', eIco: 'target', h1: 'Alle skadedyr. <span class="hl">Én telefon.</span>', lead: 'Uanset om du er privat boligejer, landmand, virksomhed eller sommerhusejer, får du hurtig udrykning, professionel rådgivning og en løsning, der holder.', media: pestFilm })}
 <section><div class="wrap">
   ${quiz}
   <div class="sec-head mt-l"><h2>Vælg dit <span class="hl">skadedyr</span></h2></div>
@@ -654,7 +659,7 @@ page({
   desc: 'Prisliste 2027: Rottebekæmpelse 1.500 kr., hvepsebo fra 1.200 kr., muldvarp fra 1.500 kr., myrer fra 1.500 kr., husmår 2.000 kr. Prøv prisberegneren og få et overslag.',
   crumbs: [['Priser', '/priser/']],
   schema: [{ '@type': 'OfferCatalog', name: 'Prisliste 2027', itemListElement: PR.flatMap(r => r[2]).filter(r => /^\d/.test(r[1]) && !r[1].includes('time')).map(([n, p, s]) => ({ '@type': 'Offer', name: s ? `${n} (${s})` : n, price: p.replace(/\D/g, ''), priceCurrency: 'DKK' })) }],
-  body: `${head({ crumbs: [['Priser', '/priser/']], eyebrow: 'Prisliste 2027', eIco: 'tag', h1: 'Klare priser. <span class="hl">Ingen overraskelser.</span>', lead: 'Du skal vide, hvad det koster, før vi går i gang. Klik dig frem til en pris i beregneren – eller se hele listen herunder.', art: ico('tag') })}
+  body: `${head({ crumbs: [['Priser', '/priser/']], eyebrow: 'Prisliste 2027', eIco: 'tag', h1: 'Klare priser. <span class="hl">Ingen overraskelser.</span>', lead: 'Du skal vide, hvad det koster, før vi går i gang. Klik dig frem til en pris i beregneren – eller se hele listen herunder.', art: ill('pris', 512, 'Prisskilt, prisliste, lommeregner og mønter'), artPlain: true })}
 <section><div class="wrap">
   ${priceCalc}
   <div class="layout mt-l">
