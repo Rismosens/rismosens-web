@@ -209,24 +209,3 @@
     show('start');
   });
 })();
-
-/* "Powered by Netlify"-skiltet (en iframe, som Netlify indsætter) skal ligge bag Ring-knappen, ikke ovenpå. */
-(function () {
-  var own = '.topbar,.site-head,main,.site-foot,.callbar';
-  function foreign(el) { return el.nodeType === 1 && !el.closest(own) && !el.matches('script,style,link,template'); }
-  function demote() {
-    var els = [].slice.call(document.querySelectorAll('iframe,[id^="nl-"],[class^="nl-"],[id*="netlify" i],[class*="netlify" i]'));
-    [].forEach.call(document.body.children, function (el) { els.push(el); });
-    [].forEach.call(document.documentElement.children, function (el) { if (el !== document.body && el !== document.head) els.push(el); });
-    els.forEach(function (el) {
-      if (!foreign(el)) return;
-      var pos = getComputedStyle(el).position;
-      if (pos !== 'fixed' && pos !== 'sticky' && pos !== 'absolute' && el.tagName !== 'IFRAME') return;
-      for (var n = el; n && n !== document.documentElement && foreign(n); n = n.parentElement) n.style.setProperty('z-index', '1', 'important');
-    });
-  }
-  demote();
-  new MutationObserver(demote).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'id'] });
-  addEventListener('load', demote);
-  [300, 1000, 3000].forEach(function (t) { setTimeout(demote, t); });
-})();
