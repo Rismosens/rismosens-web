@@ -209,7 +209,7 @@ ${body}
 const pages = [];
 const page = p => pages.push(p);
 const crumbsHtml = (c) => `<nav class="crumbs" aria-label="Brødkrumme"><a href="/">Forside</a>${c.map(([n, p], i) => i === c.length - 1 ? ` / <span>${n}</span>` : ` / <a href="${p}">${n}</a>`).join('')}</nav>`;
-const head = ({ crumbs, eyebrow, eIco = 'shield', h1, lead, art, logoArt }) => `<section class="page-head"><div class="wrap"><div>${crumbsHtml(crumbs)}<p class="eyebrow">${ico(eIco)}${eyebrow}</p><h1>${h1}</h1><p class="lead">${lead}</p><div class="cta-row"><a class="btn btn-y" href="${TEL_HREF}">${ico('phone')}Ring ${TEL}</a><a class="btn btn-ghost" href="mailto:${MAIL}">${ico('mail')}Skriv til os</a></div></div>${logoArt ? `<div class="ph-logo">${badge(260)}</div>` : art ? `<div class="ph-ill">${art}</div>` : ''}</div></section>`;
+const head = ({ crumbs, eyebrow, eIco = 'shield', h1, lead, art, logoArt, media, cta = true }) => `<section class="page-head${media ? ' has-media' : ''}"><div class="wrap"><div>${crumbsHtml(crumbs)}<p class="eyebrow">${ico(eIco)}${eyebrow}</p><h1>${h1}</h1><p class="lead">${lead}</p>${cta ? `<div class="cta-row"><a class="btn btn-y" href="${TEL_HREF}">${ico('phone')}Ring ${TEL}</a><a class="btn btn-ghost" href="mailto:${MAIL}">${ico('mail')}Skriv til os</a></div>` : ''}</div>${media ? media : logoArt ? `<div class="ph-logo">${badge(260)}</div>` : art ? `<div class="ph-ill">${art}</div>` : ''}</div></section>`;
 const faqHtml = (faq) => `<div class="faq">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
 const faqSchema = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
 const callBox = (t = 'Brug for hjælp nu?') => `<div class="box dk"><h3>${t}</h3><p class="small" style="opacity:.85">Ring til os – du får en ærlig vurdering og en pris, før arbejdet begynder.</p><a class="btn btn-y" href="${TEL_HREF}">${ico('phone')}${TEL}</a><a class="btn btn-o" href="mailto:${MAIL}">${ico('mail')}Send en mail</a></div>`;
@@ -581,6 +581,44 @@ ${p.slug === 'rottebekaempelse' ? `<section class="tint">${grass}<div class="wra
 }
 
 /* ---------- Giftfri metode ---------- */
+// Animeret infografik ("film") i sidehovedet: fem scener á 4 sekunder, der kører i sløjfe.
+const igI = (n, cls) => `<img class="${cls}" src="/assets/ill/${n}-256.webp" alt="" width="256" height="256">`;
+const igDot = '<span class="ig-dot" aria-hidden="true"></span>';
+const giftFilm = `<figure class="ig" data-film aria-label="Animeret infografik: Sådan vandrer rottegift gennem fødekæden – og hvad vi gør i stedet">
+  <div class="ig-stage" aria-hidden="true">
+    <div class="ig-s s1">
+      <div class="ig-row">${igI('rotte', 'ig-an ig-walk')}<div class="ig-bait">${igDot}<b>Gift</b></div></div>
+      <p class="ig-cap"><b>1</b>Rotten æder giften</p>
+    </div>
+    <div class="ig-s s2">
+      <div class="ig-days">${[1, 2, 3, 4, 5].map(d => `<span style="--d:${d}">Dag ${d}</span>`).join('')}</div>
+      <div class="ig-row"><div class="ig-wrap">${igI('rotte', 'ig-an ig-sick')}${igDot}</div></div>
+      <p class="ig-cap"><b>2</b>Giften virker langsomt – rotten lever i dagevis, sløv og nem at fange</p>
+    </div>
+    <div class="ig-s s3">
+      <div class="ig-row"><div class="ig-wrap">${igI('rotte', 'ig-an ig-sick')}${igDot}</div><div class="ig-wrap ig-swoop">${igI('ugle', 'ig-an')}<span class="ig-dot ig-late" aria-hidden="true"></span></div></div>
+      <p class="ig-cap"><b>3</b>Uglen tager den svækkede rotte – og får giften med</p>
+    </div>
+    <div class="ig-s s4">
+      <div class="ig-row ig-chain">
+        <div class="ig-wrap ig-pop" style="--i:0">${igI('rotte', 'ig-an')}${igDot}</div><i>→</i>
+        <div class="ig-wrap ig-pop" style="--i:1">${igI('ugle', 'ig-an')}${igDot}</div><i>→</i>
+        <div class="ig-wrap ig-pop" style="--i:2">${igI('raev', 'ig-an')}${igDot}</div><i>→</i>
+        <div class="ig-wrap ig-pop ig-water" style="--i:3"><svg viewBox="0 0 64 64"><path d="M4 24c7-8 14-8 21 0s14 8 21 0 10-6 14-2M4 40c7-8 14-8 21 0s14 8 21 0 10-6 14-2" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>${igDot}</div>
+      </div>
+      <p class="ig-cap"><b>4</b>Giften vandrer videre i fødekæden – og ud i vandmiljøet</p>
+    </div>
+    <div class="ig-s s5">
+      <div class="ig-zero"><strong>0 g</strong><span>gift i naturen</span></div>
+      <ul class="ig-chips"><li style="--i:0">${ico('check')}Fælder</li><li style="--i:1">${ico('check')}Regulering</li><li style="--i:2">${ico('check')}Sikring</li></ul>
+      <p class="ig-cap"><b>5</b>Derfor gør vi det anderledes</p>
+    </div>
+  </div>
+  <div class="ig-ui"><button type="button" class="ig-btn" data-film-toggle aria-pressed="false" aria-label="Pause animationen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="pl" d="M7 4l13 8-13 8z"/></svg></button><div class="ig-bar"><i></i></div><span class="ig-time">0:20</span></div>
+  <figcaption class="sr">Rotten æder giften. Giften virker langsomt, så rotten lever i dagevis og er nem at fange. Uglen tager rotten og får giften med. Giften vandrer videre gennem fødekæden og ud i vandmiljøet. Derfor bruger vi fælder, regulering og sikring – 0 gram gift i naturen.</figcaption>
+</figure>`;
+
+
 const giftFaq = [
   ['Virker bekæmpelse uden gift lige så godt?', 'Ja – og ofte bedre på den lange bane. Gift fjerner dyrene, men ikke årsagen. Når adgangsvejene lukkes, og bestanden reguleres målrettet, løser man problemet i stedet for at udskyde det.'],
   ['Hvorfor er rottegift et problem for naturen?', 'De mest brugte rottegifte virker langsomt. En forgiftet gnaver lever i flere dage og bliver et let bytte. Sådan ender giften i ugler, rovfugle, ræve, mår og katte – det kaldes sekundær forgiftning, og danske undersøgelser har fundet rester af rottegift i en stor del af de undersøgte rovdyr og rovfugle.'],
@@ -591,7 +629,7 @@ page({
   path: '/giftfri-metode/', title: 'Skadedyrsbekæmpelse uden gift i naturen | Rismosens Pest Control',
   desc: 'Ingen gift i naturen eller vandmiljøet. Læs hvorfor vi bekæmper rotter med luftriffel og termisk sigte, fælder og sikring – sikkert for børn og kæledyr.',
   crumbs: [['Uden gift', '/giftfri-metode/']], schema: [faqSchema(giftFaq)],
-  body: `${head({ crumbs: [['Uden gift', '/giftfri-metode/']], eyebrow: 'Metode og overbevisning', eIco: 'noPoison', h1: 'Ingen gift i naturen <span class="hl">eller vandmiljøet.</span>', lead: 'Det står på alt, hvad vi sender ud – og det er ikke et slogan. Det er en beslutning om, hvordan arbejdet skal gøres. Her er hvorfor, og hvad vi gør i stedet.', art: ill('ugle', 512) })}
+  body: `${head({ crumbs: [['Uden gift', '/giftfri-metode/']], eyebrow: 'Metode og overbevisning', eIco: 'noPoison', h1: 'Ingen gift i naturen <span class="hl">eller vandmiljøet.</span>', lead: 'Det står på alt, hvad vi sender ud – og det er ikke et slogan. Det er en beslutning om, hvordan arbejdet skal gøres. Se hvorfor på 20 sekunder.', media: giftFilm, cta: false })}
 <section><div class="wrap">
   <div class="split">
     <div class="prose">
@@ -791,7 +829,7 @@ page({
   path: '/kontakt/', title: 'Kontakt – ring 50 50 14 95 | Rismosens Pest Control',
   desc: 'Kontakt Rismosens Pest Control på telefon 50 50 14 95 eller rismosen@gmail.com. Autoriseret skadedyrsbekæmper i Vordingborg, Præstø, Møn og på Sydsjælland.',
   crumbs: [['Kontakt', '/kontakt/']],
-  body: `${head({ crumbs: [['Kontakt', '/kontakt/']], eyebrow: 'Kontakt', eIco: 'phone', h1: 'Ring i dag – <span class="hl">vi hjælper året rundt.</span>', lead: 'Det hurtigste er at ringe. Fanger du os ikke, er vi sikkert ude hos en kunde – læg en besked eller send en mail, så vender vi tilbage.', logoArt: true })}
+  body: `<section class="page-head page-head-slim"><div class="wrap"><h1>Ring i dag – <span class="hl">vi hjælper året rundt.</span></h1></div></section>
 <section><div class="wrap split top">
   <figure class="photo">${IMG.telefon({ sizes: '(max-width:860px) 90vw, 40vw' })}</figure>
   <div>
