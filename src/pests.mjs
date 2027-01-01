@@ -21,7 +21,7 @@ export const pests = [
 <p>Rådgivning, sikring af bygninger og lukning af adgangsveje. Når hullet er lukket, og foderet står utilgængeligt, bliver rotterne væk.</p>`,
     prices: [['Rottebekæmpelse – standard', '1.500 kr.'], ['Bygningsinspektion', '1.500 kr.', 'Lovpligtig'], ['Rotteskydning', '800 kr./time', 'Aften og nat']],
     faq: [
-      ['Hvor hurtigt formerer rotter sig?', 'En hunrotte er drægtig i cirka tre uger, får typisk 6–12 unger pr. kuld og kan få flere kuld om året. Ungerne bliver selv kønsmodne efter få måneder. Prøv <a href="/beregnere/#rotteberegner">rotteberegneren</a> og se udviklingen.'],
+      ['Hvor hurtigt formerer rotter sig?', 'En hunrotte er drægtig i cirka tre uger, får typisk 6–12 unger pr. kuld og kan få flere kuld om året. Ungerne bliver selv kønsmodne efter få måneder. Prøv <a href="#rotteberegner">rotteberegneren</a> længere nede og se udviklingen.'],
       ['Hvorfor bruger I ikke rottegift?', 'Fordi giften ikke bliver i rotten. Forgiftede gnavere ædes af ugler, rovfugle, ræve og katte, og giften kan ende i jord og vand. Regulering og sikring løser problemet uden de følgeskader.'],
       ['Hvor arbejder I med rotteregulering?', 'Parcelhuse og udhuse, gårde og lader, lagerhaller og erhvervsejendomme, genbrugspladser, rideskoler, planteskoler, sommerhuse, dyrehaver og zoologiske haver.'],
       ['Er rotter farlige?', 'Rotter kan overføre sygdomme via urin og ekskrementer, blandt andet Weils sygdom, og de gnaver i el-kabler, isolering og rør. De skal tages alvorligt og bekæmpes hurtigt.'],
