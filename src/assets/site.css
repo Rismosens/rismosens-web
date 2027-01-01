@@ -442,3 +442,8 @@ h1,h2{line-height:1.08}
 @media(max-width:900px){.page-head.has-media .wrap{grid-template-columns:1fr}}
 .film{margin:0;border:2.5px solid #000;border-radius:20px;box-shadow:7px 7px 0 #000;overflow:hidden;background:#0d2a1b;line-height:0}
 .film video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.page-head .ph-ill.plain{width:clamp(14rem,30vw,24rem);background:none;border:0;border-radius:0;box-shadow:none;transform:none}
+.page-head .ph-ill.plain img{width:100%;filter:drop-shadow(5px 6px 0 rgba(0,0,0,.45))}
+.page-head-slim{padding:clamp(1.1rem,2.5vw,1.8rem) 0}
+.page-head-slim .wrap{grid-template-columns:1fr}
+.page-head-slim h1{max-width:none;white-space:nowrap;font-size:clamp(1.1rem,4.6vw,4rem);margin:0}

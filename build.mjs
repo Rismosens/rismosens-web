@@ -109,7 +109,7 @@ const PX = {
 };
 const SIGN_ICO = ['eye', 'search', 'alert', 'ear', 'target', 'paw'];
 
-const NAV = [['/skadedyrsbekaempelse/', 'Skadedyr'], ['/giftfri-metode/', 'Uden gift'], ['/naturpleje/', 'Naturpleje'], ['/vintertjeneste/', 'Vinter'], ['/priser/', 'Priser'], ['/om-os/', 'Om os'], ['/kontakt/', 'Kontakt']];
+const NAV = [['/skadedyrsbekaempelse/', 'Skadedyr'], ['/giftfri-metode/', 'Uden gift'], ['/naturpleje/', 'Naturpleje'], ['/vintertjeneste/', 'Vinter'], ['/priser/', 'Priser'], ['/kontakt/', 'Kontakt']];
 
 const business = {
   '@type': 'LocalBusiness', '@id': SITE + '/#virksomhed', name: 'Rismosens Pest Control',
@@ -191,7 +191,7 @@ ${cta ? `<section class="cta" aria-labelledby="cta-h">
       </div>
       <div><h4>Skadedyr</h4><ul>${pests.map(p => `<li><a href="/${p.slug}/">${p.nav}</a></li>`).join('')}</ul></div>
       <div><h4>Mere</h4><ul>
-        <li><a href="/giftfri-metode/">Bekæmpelse uden gift</a></li><li><a href="/naturpleje/">Naturpleje og rydning</a></li><li><a href="/vintertjeneste/">Vintertjeneste</a></li><li><a href="/priser/">Prisliste 2027</a></li><li><a href="/om-os/">Om os</a></li><li><a href="/kontakt/">Kontakt</a></li>
+        <li><a href="/giftfri-metode/">Bekæmpelse uden gift</a></li><li><a href="/naturpleje/">Naturpleje og rydning</a></li><li><a href="/vintertjeneste/">Vintertjeneste</a></li><li><a href="/priser/">Prisliste 2027</a></li><li><a href="/kontakt/">Kontakt</a></li>
       </ul></div>
       <div><h4>Kontakt</h4><ul>
         <li><a href="${TEL_HREF}">Tlf. ${TEL}</a></li><li><a href="mailto:${MAIL}">${MAIL}</a></li><li>CVR-nr. ${CVR}</li><li style="margin-top:.8rem">Dækker ${AREAS.join(', ')} og omegn</li>
@@ -209,7 +209,7 @@ ${cta ? `<section class="cta" aria-labelledby="cta-h">
 const pages = [];
 const page = p => pages.push(p);
 const crumbsHtml = (c) => `<nav class="crumbs" aria-label="Brødkrumme"><a href="/">Forside</a>${c.map(([n, p], i) => i === c.length - 1 ? ` / <span>${n}</span>` : ` / <a href="${p}">${n}</a>`).join('')}</nav>`;
-const head = ({ crumbs, eyebrow, eIco = 'shield', h1, lead, art, logoArt, media, extra = '' }) => `<section class="page-head${media ? ' has-media' : ''}"><div class="wrap"><div>${crumbsHtml(crumbs)}<p class="eyebrow">${ico(eIco)}${eyebrow}</p><h1>${h1}</h1><p class="lead">${lead}</p>${extra}</div>${media ? media : logoArt ? `<div class="ph-logo">${badge(260)}</div>` : art ? `<div class="ph-ill">${art}</div>` : ''}</div></section>`;
+const head = ({ crumbs, eyebrow, eIco = 'shield', h1, lead, art, artPlain, logoArt, media, extra = '' }) => `<section class="page-head${media ? ' has-media' : ''}"><div class="wrap"><div>${crumbsHtml(crumbs)}<p class="eyebrow">${ico(eIco)}${eyebrow}</p><h1>${h1}</h1><p class="lead">${lead}</p>${extra}</div>${media ? media : logoArt ? `<div class="ph-logo">${badge(260)}</div>` : art ? `<div class="ph-ill${artPlain ? ' plain' : ''}">${art}</div>` : ''}</div></section>`;
 const faqHtml = (faq) => `<div class="faq">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
 const faqSchema = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
 const callBox = (t = 'Er du i tvivl?') => `<div class="box dk"><h3>${t}</h3><p class="small" style="opacity:.85">En kort snak afklarer det meste. Du får en ærlig vurdering og en pris, før arbejdet begynder.</p><a class="btn btn-y" href="${TEL_HREF}">${ico('phone')}${TEL}</a></div>`;
@@ -516,7 +516,6 @@ ${quickForm}
       <h2>Når du ringer, <span class="hl">får du fat i os.</span></h2>
       <p class="lead">Rismosens Pest Control er ikke et callcenter. Vi er et lille, lokalt firma – med autorisationen i orden, respekt for naturen og en telefon, vi selv tager.</p>
       <ul class="checks"><li>Professionel og diskret service</li><li>Effektive og lovlige bekæmpelsesmetoder</li><li>Høj kvalitet – hver gang</li></ul>
-      <div class="cta-row"><a class="btn btn-g" href="/om-os/">Læs om os ${ico('arrow')}</a></div>
     </div>
   </div>
 </section>
@@ -631,12 +630,17 @@ page({
 });
 
 /* ---------- Naturpleje ---------- */
+// Film i sidehovedet: robotklipperen kommer frem, hvor tunge maskiner må give op.
+const rydFilm = `<figure class="film"><video autoplay muted loop playsinline preload="metadata" poster="/assets/video/rydningsfilm.jpg" width="1280" height="720" aria-label="Film: Robotklipperen kommer frem, hvor tunge maskiner må give op"><source src="/assets/video/rydningsfilm.webm" type="video/webm"><source src="/assets/video/rydningsfilm.mp4" type="video/mp4"></video>
+  <figcaption class="sr">Tunge maskiner synker i på våd og blød bund, og stejle skrænter er for farlige at køre på. Den fjernstyrede slagleklipper på bælter er let og styres på sikker afstand, så den kommer frem – og gør græs, brombær, krat og siv til flis, også på våd bund.</figcaption>
+</figure>`;
+
 page({
   path: '/naturpleje/', title: 'Naturpleje, rydning af krat og droneinspektion | Rismosens Pest Control',
   desc: 'Rydning af græs, brombær, krat og siv med fjernstyret slagleklipper fra 800 kr. pr. time. Bekæmpelse af vild pastinak, S2-sprøjtning og droneinspektion på Sydsjælland.',
   crumbs: [['Naturpleje', '/naturpleje/']],
   schema: [{ '@type': 'Service', name: 'Naturpleje og rydning med slagleklipper', provider: { '@id': SITE + '/#virksomhed' }, areaServed: [...AREAS, 'Sydsjælland'] }],
-  body: `${head({ crumbs: [['Naturpleje', '/naturpleje/']], eyebrow: 'Fra skadedyr til naturpleje', eIco: 'sprout', h1: 'Rydning, hvor <span class="hl">andre ikke kan komme frem.</span>', lead: 'Brombær, der har overtaget skellet. Siv, der lukker søbredden. En skråning, ingen tør køre på. Med en fjernstyret slagleklipper på bælter bliver det ryddet – effektivt og sikkert.', art: ill('raev', 512) })}
+  body: `${head({ crumbs: [['Naturpleje', '/naturpleje/']], eyebrow: 'Fra skadedyr til naturpleje', eIco: 'sprout', h1: 'Rydning, hvor <span class="hl">andre ikke kan komme frem.</span>', lead: 'Brombær, der har overtaget skellet. Siv, der lukker søbredden. En skråning, ingen tør køre på. Med en fjernstyret slagleklipper på bælter bliver det ryddet – effektivt og sikkert.', media: rydFilm })}
 <section><div class="wrap">
   <div class="split">
     <figure class="photo">${IMG.klipper()}<span class="tag">Fjernstyret</span></figure>
@@ -688,7 +692,7 @@ page({
   desc: 'Snerydning, saltning og grusning i Vordingborg, Nyråd, Ørslev, Præstø og på Møn. Parcelhus fra 1.000 kr. Abonnement til virksomheder og boligforeninger. Beredskab døgnet rundt.',
   crumbs: [['Vintertjeneste', '/vintertjeneste/']],
   schema: [{ '@type': 'Service', name: 'Snerydning og glatførebekæmpelse', provider: { '@id': SITE + '/#virksomhed' }, areaServed: AREAS }],
-  body: `${head({ crumbs: [['Vintertjeneste', '/vintertjeneste/']], eyebrow: 'Vintertjeneste · 1. november – 31. marts', eIco: 'snow', h1: 'Når sneen falder, <span class="hl">rykker vi ud.</span>', lead: 'Snerydning og glatførebekæmpelse for parcelhuse, virksomheder og boligforeninger i Vordingborg, Nyråd, Ørslev, Præstø og på Møn. Beredskab døgnet rundt i hele vintersæsonen.', art: ico('snow') })}
+  body: `${head({ crumbs: [['Vintertjeneste', '/vintertjeneste/']], eyebrow: 'Vintertjeneste · 1. november – 31. marts', eIco: 'snow', h1: 'Når sneen falder, <span class="hl">rykker vi ud.</span>', lead: 'Snerydning og glatførebekæmpelse for parcelhuse, virksomheder og boligforeninger i Vordingborg, Nyråd, Ørslev, Præstø og på Møn. Beredskab døgnet rundt i hele vintersæsonen.', art: ill('atv', 512, 'ATV med sneskovl på et bjerg af sne'), artPlain: true })}
 <section class="trust"><div class="wrap">
   <div>${ico('bolt')}<span><b>Hurtig udrykning</b>Klar, når sneen falder</span></div>
   <div>${ico('wrench')}<span><b>Driftssikker maskine</b>Honda ATV med 150 cm plov</span></div>
@@ -760,38 +764,6 @@ page({
 </div></section>`,
 });
 
-/* ---------- Om os ---------- */
-page({
-  path: '/om-os/', title: 'Om os | Rismosens Pest Control',
-  desc: 'Rismosens Pest Control er autoriseret skadedyrsbekæmper, S2-autoriseret og dronepilot. Lokalt i Vordingborg og på Sydsjælland – og overbevist om, at gift ikke hører hjemme i naturen.',
-  crumbs: [['Om os', '/om-os/']],
-  body: `${head({ crumbs: [['Om os', '/om-os/']], eyebrow: 'Om os', eIco: 'heart', h1: 'Rismosens Pest Control. <span class="hl">Det er os, du får fat i.</span>', logoArt: true, lead: 'Rismosens Pest Control er et lille, lokalt firma. Det betyder, at den, der tager telefonen, også er den, der kommer – og den, der står inde for arbejdet bagefter.' })}
-<section><div class="wrap split top">
-  <figure class="photo g">${IMG.portraet({ eager: true })}</figure>
-  <div class="prose">
-    <h2>Fra skadedyr <span class="hl">til naturpleje</span></h2>
-    <p>Rismosens Pest Control er autoriseret skadedyrsbekæmper, og vi arbejder lokalt i Vordingborg og på Sydsjælland. Vores kunder er parcelhusejere, sommerhusejere, landmænd, virksomheder, genbrugspladser, rideskoler – og en dyrehave og en zoo ind imellem.</p>
-    <p>Det, de har til fælles, er, at de gerne vil af med et problem uden at få et nyt. Derfor arbejder vi uden gift i naturen og vandmiljøet, og derfor bruger vi lige så meget tid på at finde ud af, <em>hvorfor</em> dyrene er der, som på at fjerne dem.</p>
-    <p>Rismosens Pest Control har altid hørt hjemme udenfor. Det er nok også derfor, arbejdet er vokset: fra rotter og hvepsebo til rydning af krat og siv, pleje af naturarealer til vildtet, bekæmpelse af vild pastinak – og snerydning, når vinteren melder sig. Ét opkald, mange løsninger.</p>
-    <h2>Papirerne i orden</h2>
-    <ul class="iconlist"><li>${ico('shield')}Autoriseret skadedyrsbekæmper</li><li>${ico('spray')}S2-autoriseret til sprøjtning af ukrudt, svampe og skadedyr</li><li>${ico('drone')}Dronepilot – inspektion fra luften</li><li>${ico('badge')}CVR-nr. ${CVR}</li></ul>
-  </div>
-</div></section>
-<section class="tint">${grass}<div class="wrap">
-  <div class="cards">
-    <figure class="card" style="margin:0">${IMG.muldvarp({ sizes: '(max-width:900px) 100vw, 33vw' })}<div class="bd"><h3>I haven</h3><p>Fælder frem for gift.</p></div></figure>
-    <figure class="card" style="margin:0">${IMG.kunde({ sizes: '(max-width:900px) 100vw, 33vw' })}<div class="bd"><h3>Hos kunden</h3><p>Ærlig besked og klar pris.</p></div></figure>
-    <figure class="card" style="margin:0">${IMG.natur({ sizes: '(max-width:900px) 100vw, 33vw' })}<div class="bd"><h3>I naturen</h3><p>Den skal der passes på.</p></div></figure>
-  </div>
-</div></section>
-<section class="dark">${grass}<div class="wrap">
-  <div class="sec-head c"><p class="eyebrow">${ico('star')}Derfor vælger kunderne os</p><h2>Fem gode <span class="hl2">grunde</span></h2></div>
-  <ul class="iconlist" style="grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))">
-    <li>${ico('shield')}Autoriseret skadedyrsbekæmper</li><li>${ico('bolt')}Hurtig udrykning</li><li>${ico('eye')}Professionel og diskret service</li><li>${ico('check')}Effektive og lovlige metoder</li><li>${ico('star')}Høj kvalitet – hver gang</li>
-  </ul>
-</div></section>`,
-});
-
 /* ---------- Kontakt ---------- */
 page({
   path: '/kontakt/', title: 'Kontakt – ring 50 50 14 95 | Rismosens Pest Control',
@@ -859,5 +831,5 @@ const today = new Date().toISOString().slice(0, 10);
 writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter(p => !p.noindex).map(p => `  <url><loc>${SITE}${p.path}</loc><lastmod>${today}</lastmod><priority>${p.path === '/' ? '1.0' : '0.8'}</priority></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 // Beregnerne ligger nu på de sider, de handler om
-writeFileSync(join(out, '_redirects'), `/beregnere/ /skadedyrsbekaempelse/ 301\n/beregnere /skadedyrsbekaempelse/ 301\n/om-jes/ /om-os/ 301\n/om-jes /om-os/ 301\n`);
+writeFileSync(join(out, '_redirects'), `/beregnere/ /skadedyrsbekaempelse/ 301\n/beregnere /skadedyrsbekaempelse/ 301\n/om-os/ / 301\n/om-os / 301\n/om-jes/ / 301\n/om-jes / 301\n`);
 console.log(`Byggede ${pages.length} sider til dist/`);
