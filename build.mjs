@@ -581,40 +581,9 @@ ${p.slug === 'rottebekaempelse' ? `<section class="tint">${grass}<div class="wra
 }
 
 /* ---------- Giftfri metode ---------- */
-// Animeret infografik ("film") i sidehovedet: fem scener á 4 sekunder, der kører i sløjfe.
-const igI = (n, cls) => `<img class="${cls}" src="/assets/ill/${n}-256.webp" alt="" width="256" height="256">`;
-const igDot = '<span class="ig-dot" aria-hidden="true"></span>';
-const giftFilm = `<figure class="ig" aria-label="Animeret infografik: Sådan vandrer rottegift gennem fødekæden – og hvad vi gør i stedet">
-  <div class="ig-stage" aria-hidden="true">
-    <div class="ig-s s1">
-      <div class="ig-row"><div class="ig-wrap ig-run">${igI('rotte', 'ig-an ig-hop')}<span class="ig-dot ig-got" aria-hidden="true"></span></div><div class="ig-bait"><span class="ig-dot ig-eaten" aria-hidden="true"></span><b>Gift</b></div></div>
-      <p class="ig-cap"><b>1</b>Rotten æder giften</p>
-    </div>
-    <div class="ig-s s2">
-      <div class="ig-days">${[1, 2, 3, 4, 5].map(d => `<span style="--d:${d}">Dag ${d}</span>`).join('')}</div>
-      <div class="ig-row"><div class="ig-wrap ig-stagger">${igI('rotte', 'ig-an ig-fade')}${igDot}<svg class="ig-dizzy" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 20c0-3 4-3 4 0s-8 5-8-1 12-8 13 1-14 12-17 1" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div></div>
-      <p class="ig-cap"><b>2</b>Giften virker langsomt – rotten lever i dagevis, sløv og nem at fange</p>
-    </div>
-    <div class="ig-s s3">
-      <div class="ig-row"><div class="ig-wrap">${igI('rotte', 'ig-an ig-prey')}<span class="ig-dot ig-jump" aria-hidden="true"></span></div><div class="ig-wrap"><span class="ig-shadow" aria-hidden="true"></span><div class="ig-swoop">${igI('ugle', 'ig-an ig-flap')}</div></div></div>
-      <p class="ig-cap"><b>3</b>Uglen tager den svækkede rotte – og får giften med</p>
-    </div>
-    <div class="ig-s s4">
-      <div class="ig-row ig-chain">
-        <div class="ig-wrap ig-pop" style="--i:0">${igI('rotte', 'ig-an')}${igDot}</div><i>→</i>
-        <div class="ig-wrap ig-pop" style="--i:1">${igI('ugle', 'ig-an')}${igDot}</div><i>→</i>
-        <div class="ig-wrap ig-pop" style="--i:2">${igI('raev', 'ig-an')}${igDot}</div><i>→</i>
-        <div class="ig-wrap ig-pop ig-water" style="--i:3"><svg viewBox="0 0 64 64"><path d="M4 24c7-8 14-8 21 0s14 8 21 0 10-6 14-2M4 40c7-8 14-8 21 0s14 8 21 0 10-6 14-2" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>${igDot}</div>
-      </div>
-      <p class="ig-cap"><b>4</b>Giften vandrer videre i fødekæden – og ud i vandmiljøet</p>
-    </div>
-    <div class="ig-s s5">
-      <div class="ig-zero"><strong>0 g</strong><span>gift i naturen</span></div>
-      <ul class="ig-chips"><li style="--i:0">${ico('check')}Fælder</li><li style="--i:1">${ico('check')}Regulering</li><li style="--i:2">${ico('check')}Sikring</li></ul>
-      <p class="ig-cap"><b>5</b>Derfor gør vi det anderledes</p>
-    </div>
-  </div>
-  <figcaption class="sr">Rotten æder giften. Giften virker langsomt, så rotten lever i dagevis og er nem at fange. Uglen tager rotten og får giften med. Giften vandrer videre gennem fødekæden og ud i vandmiljøet. Derfor bruger vi fælder, regulering og sikring – 0 gram gift i naturen.</figcaption>
+// Film i sidehovedet: 25 sekunder om, hvordan rottegift vandrer gennem fødekæden.
+const giftFilm = `<figure class="film"><video autoplay muted loop playsinline preload="metadata" poster="/assets/video/giftfilm.jpg" width="1280" height="720" aria-label="Film: Sådan vandrer rottegift gennem fødekæden"><source src="/assets/video/giftfilm.webm" type="video/webm"><source src="/assets/video/giftfilm.mp4" type="video/mp4"></video>
+  <figcaption class="sr">Rotten æder giftblokkene. Giften virker langsomt, så rotten lever i dagevis og er sløv og nem at fange. Uglen tager rotten og får giften med. Giften vandrer videre gennem fødekæden og ud i vandmiljøet. Derfor bruger vi fælder, regulering og sikring – 0 gram gift i naturen.</figcaption>
 </figure>`;
 
 
@@ -628,7 +597,7 @@ page({
   path: '/giftfri-metode/', title: 'Skadedyrsbekæmpelse uden gift i naturen | Rismosens Pest Control',
   desc: 'Ingen gift i naturen eller vandmiljøet. Læs hvorfor vi bekæmper rotter med luftriffel og termisk sigte, fælder og sikring – sikkert for børn og kæledyr.',
   crumbs: [['Uden gift', '/giftfri-metode/']], schema: [faqSchema(giftFaq)],
-  body: `${head({ crumbs: [['Uden gift', '/giftfri-metode/']], eyebrow: 'Metode og overbevisning', eIco: 'noPoison', h1: 'Ingen gift i naturen <span class="hl">eller vandmiljøet.</span>', lead: 'Det står på alt, hvad vi sender ud – og det er ikke et slogan. Det er en beslutning om, hvordan arbejdet skal gøres. Se hvorfor på 20 sekunder.', media: giftFilm })}
+  body: `${head({ crumbs: [['Uden gift', '/giftfri-metode/']], eyebrow: 'Metode og overbevisning', eIco: 'noPoison', h1: 'Ingen gift i naturen <span class="hl">eller vandmiljøet.</span>', lead: 'Det står på alt, hvad vi sender ud – og det er ikke et slogan. Det er en beslutning om, hvordan arbejdet skal gøres. Se hvorfor i filmen.', media: giftFilm })}
 <section><div class="wrap">
   <div class="split">
     <div class="prose">
@@ -877,7 +846,7 @@ cpSync(join(root, 'src/assets'), join(out, 'assets'), { recursive: true });
 const hash = createHash('sha1');
 for (const f of readdirSync(join(root, 'src/assets'), { recursive: true, withFileTypes: true }).filter(f => f.isFile()).map(f => join(f.parentPath, f.name)).sort()) hash.update(f).update(readFileSync(f));
 const V = hash.digest('hex').slice(0, 10);
-const bust = t => t.replace(/(\/assets\/[\w\-./]+\.(?:css|js|webp|jpg|png|woff2))(?!\?)/g, `$1?v=${V}`);
+const bust = t => t.replace(/(\/assets\/[\w\-./]+\.(?:css|js|webp|jpg|png|woff2|mp4|webm))(?!\?)/g, `$1?v=${V}`);
 for (const f of ['site.css', 'site.js']) writeFileSync(join(out, 'assets', f), bust(readFileSync(join(out, 'assets', f), 'utf8')));
 for (const p of pages) {
   let html = bust(layout(p));
