@@ -1,0 +1,6 @@
+dist/
+input/
+logs/
+node_modules/
+.netlify/
+.DS_Store
