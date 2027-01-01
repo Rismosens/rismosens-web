@@ -75,17 +75,17 @@ const pic = (name, widths, alt, { sizes = '(max-width:860px) 100vw, 50vw', w, h,
   `<picture><source type="image/webp" srcset="${widths.map(x => `/assets/img/${name}-${x}.webp ${x}w`).join(', ')}" sizes="${sizes}"><img src="/assets/img/${name}.jpg" alt="${esc(alt)}" width="${w}" height="${h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
 const P = (n, alt, portrait) => (o) => pic('jes-' + n, [640, 1100], alt, portrait ? { w: 1100, h: 1368, ...o } : { w: 1100, h: 825, ...o });
 const IMG = {
-  hero: P('hero', 'Jes Nielsen fra Rismosens Pest Control med korslagte arme foran sin pickup', 1),
-  portraet: P('portraet', 'Jes Nielsen, indehaver af Rismosens Pest Control', 1),
-  muldvarp: P('muldvarp', 'Jes sætter en muldvarpefælde i et muldvarpeskud på en græsplæne'),
-  hvepse: P('hvepse', 'Jes på en stige i gang med at behandle et hvepsebo under tagudhænget', 1),
-  rotter: P('rotter', 'Jes i en lade ved skumringstid med luftriffel og sigte'),
-  kunde: P('kunde', 'Jes viser en husejer, hvor skadedyrene kommer ind'),
-  klipper: P('klipper', 'Jes styrer den fjernbetjente slagleklipper gennem højt krat'),
-  sne: P('sne', 'Jes på ATV under snerydning foran en erhvervsbygning'),
-  drone: P('drone', 'Jes flyver drone over et ladetag'),
-  telefon: P('telefon', 'Jes taler i telefon ved sin bil', 1),
-  natur: P('natur', 'Jes ser ud over et vådområde ved solopgang'),
+  hero: P('hero', 'Skadedyrsbekæmper fra Rismosens Pest Control med korslagte arme foran sin pickup', 1),
+  portraet: P('portraet', 'Skadedyrsbekæmper fra Rismosens Pest Control', 1),
+  muldvarp: P('muldvarp', 'Skadedyrsbekæmperen sætter en muldvarpefælde i et muldvarpeskud på en græsplæne'),
+  hvepse: P('hvepse', 'Skadedyrsbekæmper på en stige i gang med at behandle et hvepsebo under tagudhænget', 1),
+  rotter: P('rotter', 'Skadedyrsbekæmper i en lade ved skumringstid med luftriffel og sigte'),
+  kunde: P('kunde', 'Skadedyrsbekæmperen viser en husejer, hvor skadedyrene kommer ind'),
+  klipper: P('klipper', 'Den fjernbetjente slagleklipper styres fjernbetjente slagleklipper gennem højt krat'),
+  sne: P('sne', 'ATV under snerydning foran en erhvervsbygning'),
+  drone: P('drone', 'Droneinspektion over et ladetag'),
+  telefon: P('telefon', 'Skadedyrsbekæmperen taler i telefon ved sin bil', 1),
+  natur: P('natur', 'Udsigt over et vådområde ved solopgang'),
   slagle: (o) => pic('slagleklipper', [560, 900], 'Fjernstyret slagleklipper på bælter rydder høje tagrør', { w: 900, h: 1199, ...o }),
   ryddet: (o) => pic('ryddet-areal', [640, 1100], 'Nyryddet areal, hvor tagrør er slået ned med slagleklipper', { w: 1100, h: 825, ...o }),
   faelde1: (o) => pic('muldvarpefaelde-plaene', [560, 900], 'Muldvarpefælde sat i et muldvarpeskud på en græsplæne', { w: 900, h: 1199, ...o }),
@@ -106,14 +106,13 @@ const PX = {
 };
 const SIGN_ICO = ['eye', 'search', 'alert', 'ear', 'target', 'paw'];
 
-const NAV = [['/skadedyrsbekaempelse/', 'Skadedyr'], ['/giftfri-metode/', 'Uden gift'], ['/naturpleje/', 'Naturpleje'], ['/vintertjeneste/', 'Vinter'], ['/priser/', 'Priser'], ['/om-jes/', 'Om Jes'], ['/kontakt/', 'Kontakt']];
+const NAV = [['/skadedyrsbekaempelse/', 'Skadedyr'], ['/giftfri-metode/', 'Uden gift'], ['/naturpleje/', 'Naturpleje'], ['/vintertjeneste/', 'Vinter'], ['/priser/', 'Priser'], ['/om-os/', 'Om os'], ['/kontakt/', 'Kontakt']];
 
 const business = {
   '@type': 'LocalBusiness', '@id': SITE + '/#virksomhed', name: 'Rismosens Pest Control',
   description: 'Autoriseret skadedyrsbekæmper i Vordingborg og på Sydsjælland. Bekæmpelse af rotter, mus, hvepse, muldvarpe, myrer og husmår – uden gift i naturen eller vandmiljøet.',
   url: SITE + '/', telephone: '+4550501495', email: MAIL, vatID: 'DK' + CVR, image: SITE + '/assets/img/og.jpg', priceRange: '800–8.000 kr.',
-  founder: { '@type': 'Person', name: 'Jes Nielsen', jobTitle: 'Autoriseret skadedyrsbekæmper' },
-  address: { '@type': 'PostalAddress', addressLocality: 'Vordingborg', addressRegion: 'Sjælland', addressCountry: 'DK' },
+    address: { '@type': 'PostalAddress', addressLocality: 'Vordingborg', addressRegion: 'Sjælland', addressCountry: 'DK' },
   areaServed: [...AREAS, 'Sydsjælland'].map(n => ({ '@type': 'Place', name: n })),
   knowsAbout: ['Rottebekæmpelse', 'Musebekæmpelse', 'Hvepsebo', 'Muldvarpebekæmpelse', 'Myrebekæmpelse', 'Husmår', 'Naturpleje', 'Snerydning'],
 };
@@ -182,12 +181,12 @@ ${body}
   <div class="wrap">
     <div class="cols">
       <div>
-        <a class="brand" href="/">${logo}<div><b>Rismosens <i>Pest Control</i></b><span>v/ Jes Nielsen</span></div></a>
+        <a class="brand" href="/">${logo}<div><b>Rismosens <i>Pest Control</i></b><span>Autoriseret skadedyrsbekæmper</span></div></a>
         <p style="margin-top:1.2rem;max-width:22rem">Autoriseret skadedyrsbekæmper i Vordingborg og på Sydsjælland. Fra skadedyr til naturpleje – uden gift i naturen eller vandmiljøet.</p>
       </div>
       <div><h4>Skadedyr</h4><ul>${pests.map(p => `<li><a href="/${p.slug}/">${p.nav}</a></li>`).join('')}</ul></div>
       <div><h4>Mere</h4><ul>
-        <li><a href="/giftfri-metode/">Bekæmpelse uden gift</a></li><li><a href="/naturpleje/">Naturpleje og rydning</a></li><li><a href="/vintertjeneste/">Vintertjeneste</a></li><li><a href="/priser/">Prisliste 2027</a></li><li><a href="/om-jes/">Om Jes</a></li><li><a href="/kontakt/">Kontakt</a></li>
+        <li><a href="/giftfri-metode/">Bekæmpelse uden gift</a></li><li><a href="/naturpleje/">Naturpleje og rydning</a></li><li><a href="/vintertjeneste/">Vintertjeneste</a></li><li><a href="/priser/">Prisliste 2027</a></li><li><a href="/om-os/">Om os</a></li><li><a href="/kontakt/">Kontakt</a></li>
       </ul></div>
       <div><h4>Kontakt</h4><ul>
         <li><a href="${TEL_HREF}">Tlf. ${TEL}</a></li><li><a href="mailto:${MAIL}">${MAIL}</a></li><li>CVR-nr. ${CVR}</li><li style="margin-top:.8rem">Dækker ${AREAS.join(', ')} og omegn</li>
@@ -208,7 +207,7 @@ const crumbsHtml = (c) => `<nav class="crumbs" aria-label="Brødkrumme"><a href=
 const head = ({ crumbs, eyebrow, eIco = 'shield', h1, lead, art }) => `<section class="page-head"><div class="wrap"><div>${crumbsHtml(crumbs)}<p class="eyebrow">${ico(eIco)}${eyebrow}</p><h1>${h1}</h1><p class="lead">${lead}</p><div class="cta-row"><a class="btn btn-y" href="${TEL_HREF}">${ico('phone')}Ring ${TEL}</a><a class="btn btn-ghost" href="/kontakt/">${ico('mail')}Skriv til os</a></div></div>${art ? `<div class="ph-ill">${art}</div>` : ''}</div></section>`;
 const faqHtml = (faq) => `<div class="faq">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
 const faqSchema = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
-const callBox = (t = 'Brug for hjælp nu?') => `<div class="box dk"><h3>${t}</h3><p class="small" style="opacity:.85">Ring til Jes – du får en ærlig vurdering og en pris, før arbejdet begynder.</p><a class="btn btn-y" href="${TEL_HREF}">${ico('phone')}${TEL}</a><a class="btn btn-o" href="/kontakt/">${ico('mail')}Send en besked</a></div>`;
+const callBox = (t = 'Brug for hjælp nu?') => `<div class="box dk"><h3>${t}</h3><p class="small" style="opacity:.85">Ring til os – du får en ærlig vurdering og en pris, før arbejdet begynder.</p><a class="btn btn-y" href="${TEL_HREF}">${ico('phone')}${TEL}</a><a class="btn btn-o" href="/kontakt/">${ico('mail')}Send en besked</a></div>`;
 const promise = `<div class="box"><h3>Vores løfter</h3><ul class="checks" style="margin:0"><li>Autoriseret skadedyrsbekæmper</li><li>Ingen gift i naturen eller vandmiljøet</li><li>Sikkert for børn og kæledyr</li><li>Klar pris, før vi går i gang</li></ul></div>`;
 const pestGrid = () => `<div class="pgrid">${pests.map(p => `<a class="pcard" href="/${p.slug}/" style="--c:${PX[p.slug].c}"><span class="price">${p.from}</span><div class="top">${ill(PX[p.slug].ill, 256)}</div><div class="bd"><h3>${p.nav}</h3><p>${p.teaser}</p><span class="more">Se tegn og pris ${ico('arrow')}</span></div></a>`).join('')}</div>`;
 const dragHint = `<p class="hint-row">${ico('drag')}Træk i håndtaget</p>`;
@@ -397,7 +396,7 @@ page({
     <figure class="hero-photo">
       ${seal('Ingen<br>gift i<br>naturen')}
       ${IMG.hero({ eager: true, sizes: '(max-width:900px) 90vw, 40vw' })}
-      <div class="float">${ico('badge')}<div><b>Jes Nielsen</b>Din autoriserede skadedyrsbekæmper</div></div>
+      <div class="float">${ico('badge')}<div><b>Autoriseret</b>skadedyrsbekæmper – lokalt på Sydsjælland</div></div>
     </figure>
   </div>
 </section>
@@ -509,11 +508,11 @@ ${quickForm}
   <div class="wrap split">
     <figure class="photo g">${IMG.portraet()}</figure>
     <div>
-      <p class="eyebrow">${ico('heart')}Manden bag</p>
-      <h2>Når du ringer, <span class="hl">er det Jes, der tager den.</span></h2>
-      <p class="lead">Rismosens Pest Control er ikke et callcenter. Det er Jes Nielsen – med autorisationen i orden, respekt for naturen og en telefon, han selv tager.</p>
+      <p class="eyebrow">${ico('heart')}Hvem er vi?</p>
+      <h2>Når du ringer, <span class="hl">får du fat i os.</span></h2>
+      <p class="lead">Rismosens Pest Control er ikke et callcenter. Vi er et lille, lokalt firma – med autorisationen i orden, respekt for naturen og en telefon, vi selv tager.</p>
       <ul class="checks"><li>Professionel og diskret service</li><li>Effektive og lovlige bekæmpelsesmetoder</li><li>Høj kvalitet – hver gang</li></ul>
-      <div class="cta-row"><a class="btn btn-g" href="/om-jes/">Mød Jes ${ico('arrow')}</a></div>
+      <div class="cta-row"><a class="btn btn-g" href="/om-os/">Læs om os ${ico('arrow')}</a></div>
     </div>
   </div>
 </section>
@@ -539,7 +538,7 @@ page({
   <p class="mt muted">Har du et andet skadedyr? Vi bekæmper også andre arter efter aftale – ring på <a href="${TEL_HREF}">${TEL}</a>.</p>
 </div></section>
 <section class="tint">${grass}<div class="wrap">
-  <div class="sec-head"><p class="eyebrow">${ico('star')}Mere end én opgave?</p><h2>Premium-pakken: <span class="hl">et helt år uden skadedyr.</span></h2><p class="lead">Ét års abonnement på skadedyrsbekæmpelse for 8.000 kr. Til dig, der vil have ro i maven og én fast mand at ringe til.</p></div>
+  <div class="sec-head"><p class="eyebrow">${ico('star')}Mere end én opgave?</p><h2>Premium-pakken: <span class="hl">et helt år uden skadedyr.</span></h2><p class="lead">Ét års abonnement på skadedyrsbekæmpelse for 8.000 kr. Til dig, der vil have ro i maven og ét fast nummer at ringe til.</p></div>
   <div class="cards">
     <div class="card"><div class="bd">${ico('calendar', 'badge')}<h3>Serviceaftaler</h3><p>Faste aftaler til både private og erhverv med løbende tilsyn og bekæmpelse.</p></div></div>
     <div class="card"><div class="bd">${ico('search', 'badge')}<h3>Udvidet inspektion</h3><p>Grundig gennemgang og rådgivning, fx før et hus- eller sommerhuskøb.</p></div></div>
@@ -665,7 +664,7 @@ page({
   <div>
     <p class="eyebrow">${ico('drone')}Droneinspektion</p>
     <h2>Se det hele <span class="hl">fra oven</span></h2>
-    <p class="lead">Jes er dronepilot, og en drone ser det, man ikke kan se fra jorden: tagrygge, skorstene, tagrender, store haller og arealer, der er svære at overskue.</p>
+    <p class="lead">Vi er uddannede dronepiloter, og en drone ser det, man ikke kan se fra jorden: tagrygge, skorstene, tagrender, store haller og arealer, der er svære at overskue.</p>
     <ul class="checks"><li>Inspektion af tage og bygninger</li><li>Overblik over arealer før og efter rydning</li><li>Lokalisering af bo, skader og adgangsveje i højden</li></ul>
     <h3>Droneinspektion: 2.000 kr. <small style="font-size:.6em">(efter aftale)</small></h3>
   </div>
@@ -751,20 +750,19 @@ page({
 </div></section>`,
 });
 
-/* ---------- Om Jes ---------- */
+/* ---------- Om os ---------- */
 page({
-  path: '/om-jes/', title: 'Om Jes Nielsen – manden bag Rismosens Pest Control',
-  desc: 'Mød Jes Nielsen: autoriseret skadedyrsbekæmper, S2-autoriseret og dronepilot. Lokal i Vordingborg og på Sydsjælland – og overbevist om, at gift ikke hører hjemme i naturen.',
-  crumbs: [['Om Jes', '/om-jes/']],
-  schema: [{ '@type': 'Person', name: 'Jes Nielsen', jobTitle: 'Autoriseret skadedyrsbekæmper', worksFor: { '@id': SITE + '/#virksomhed' } }],
-  body: `${head({ crumbs: [['Om Jes', '/om-jes/']], eyebrow: 'Manden bag', eIco: 'heart', h1: 'Jes Nielsen. <span class="hl">Det er ham, du får fat i.</span>', lead: 'Rismosens Pest Control er et lille, lokalt firma. Det betyder, at den, der tager telefonen, også er den, der kommer – og den, der står inde for arbejdet bagefter.', art: ico('badge') })}
+  path: '/om-os/', title: 'Om os | Rismosens Pest Control',
+  desc: 'Rismosens Pest Control er autoriseret skadedyrsbekæmper, S2-autoriseret og dronepilot. Lokalt i Vordingborg og på Sydsjælland – og overbevist om, at gift ikke hører hjemme i naturen.',
+  crumbs: [['Om os', '/om-os/']],
+  body: `${head({ crumbs: [['Om os', '/om-os/']], eyebrow: 'Om os', eIco: 'heart', h1: 'Rismosens Pest Control. <span class="hl">Det er os, du får fat i.</span>', lead: 'Rismosens Pest Control er et lille, lokalt firma. Det betyder, at den, der tager telefonen, også er den, der kommer – og den, der står inde for arbejdet bagefter.', art: ico('badge') })}
 <section><div class="wrap split top">
   <figure class="photo g">${IMG.portraet({ eager: true })}</figure>
   <div class="prose">
     <h2>Fra skadedyr <span class="hl">til naturpleje</span></h2>
-    <p>Jes er autoriseret skadedyrsbekæmper, og vi arbejder lokalt i Vordingborg og på Sydsjælland. Vores kunder er parcelhusejere, sommerhusejere, landmænd, virksomheder, genbrugspladser, rideskoler – og en dyrehave og en zoo ind imellem.</p>
+    <p>Rismosens Pest Control er autoriseret skadedyrsbekæmper, og vi arbejder lokalt i Vordingborg og på Sydsjælland. Vores kunder er parcelhusejere, sommerhusejere, landmænd, virksomheder, genbrugspladser, rideskoler – og en dyrehave og en zoo ind imellem.</p>
     <p>Det, de har til fælles, er, at de gerne vil af med et problem uden at få et nyt. Derfor arbejder vi uden gift i naturen og vandmiljøet, og derfor bruger vi lige så meget tid på at finde ud af, <em>hvorfor</em> dyrene er der, som på at fjerne dem.</p>
-    <p>Jes har altid været mest udenfor. Det er nok også derfor, arbejdet er vokset: fra rotter og hvepsebo til rydning af krat og siv, pleje af naturarealer til vildtet, bekæmpelse af vild pastinak – og snerydning, når vinteren melder sig. Ét opkald, mange løsninger.</p>
+    <p>Rismosens Pest Control har altid hørt hjemme udenfor. Det er nok også derfor, arbejdet er vokset: fra rotter og hvepsebo til rydning af krat og siv, pleje af naturarealer til vildtet, bekæmpelse af vild pastinak – og snerydning, når vinteren melder sig. Ét opkald, mange løsninger.</p>
     <h2>Papirerne i orden</h2>
     <ul class="iconlist"><li>${ico('shield')}Autoriseret skadedyrsbekæmper</li><li>${ico('spray')}S2-autoriseret til sprøjtning af ukrudt, svampe og skadedyr</li><li>${ico('drone')}Dronepilot – inspektion fra luften</li><li>${ico('badge')}CVR-nr. ${CVR}</li></ul>
   </div>
@@ -794,7 +792,7 @@ page({
   <div>
     <figure class="photo" style="max-width:24rem">${IMG.telefon({ sizes: '(max-width:860px) 90vw, 24rem' })}</figure>
     <h3 class="mt">${TEL}</h3>
-    <p><a href="mailto:${MAIL}">${MAIL}</a><br>CVR-nr. ${CVR} · Jes Nielsen</p>
+    <p><a href="mailto:${MAIL}">${MAIL}</a><br>CVR-nr. ${CVR}</p>
     <ul class="tags">${[...AREAS, 'Sydsjælland'].map(a => `<li>${ico('pin')}${a}</li>`).join('')}</ul>
     <h3 class="mt">Gør opkaldet nemt</h3>
     <ul class="iconlist"><li>${ico('eye')}Hvad ser eller hører du – og hvor?</li><li>${ico('clock')}Hvor længe har det stået på?</li><li>${ico('home')}Bolig, sommerhus, landbrug eller erhverv?</li><li>${ico('search')}Tag gerne et billede, du kan sende</li></ul>
@@ -841,5 +839,5 @@ writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 writeFileSync(join(out, 'favicon.svg'), logo.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ''));
 // Beregnerne ligger nu på de sider, de handler om
-writeFileSync(join(out, '_redirects'), `/beregnere/ /skadedyrsbekaempelse/ 301\n/beregnere /skadedyrsbekaempelse/ 301\n`);
+writeFileSync(join(out, '_redirects'), `/beregnere/ /skadedyrsbekaempelse/ 301\n/beregnere /skadedyrsbekaempelse/ 301\n/om-jes/ /om-os/ 301\n/om-jes /om-os/ 301\n`);
 console.log(`Byggede ${pages.length} sider til dist/`);

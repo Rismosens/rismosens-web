@@ -27,6 +27,6 @@ Domænet er sat til `https://www.rismosens.dk` i toppen af `build.mjs` (bruges t
 
 ## Billeder og illustrationer
 
-- `src/assets/img/jes-*` er AI-genererede billeder af Jes (lavet lokalt ud fra rigtige fotos af ham). Footeren oplyser, at billederne er illustrationer.
+- `src/assets/img/jes-*` er AI-genererede billeder af skadedyrsbekæmperen. Footeren oplyser, at billederne er illustrationer.
 - `src/assets/ill/` er illustrationer af skadedyr m.m. i tre størrelser (96, 256, 512 px, WebP med gennemsigtig baggrund).
 - Ikoner er inline SVG og ligger i `I`-objektet øverst i `build.mjs` – brug `ico('navn')`.
