@@ -433,9 +433,8 @@ h1,h2{line-height:1.08}
 @media(max-width:900px){.hero-photo .seal{right:-.6rem;width:9rem;height:9rem}.hero-photo .seal b{font-size:1.15rem}}
 .bigtel{display:inline-flex;align-items:center;gap:.25em;font-family:var(--disp);font-weight:800;font-size:clamp(3.2rem,8vw,6rem);line-height:1;text-decoration:none;color:var(--ink);white-space:nowrap;margin:.1em 0 .25em}.bigtel .ico{width:.7em;height:.7em;background:var(--yellow);border:var(--bd);border-radius:50%;padding:.13em}
 .hero-photo .seal{top:4%}
-.brand-badge{position:relative;z-index:5;align-self:flex-start}
-.brand-badge img{display:block;width:110px;height:auto;margin:.35rem 0 -2.6rem;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.4))}
-@media(max-width:900px){.brand-badge img{width:84px;margin-bottom:-1.8rem}}
+.brand .badge{width:auto;height:52px;flex:none;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.25))}
+@media(max-width:520px){.brand .badge{height:44px}}
 /* ---------- Animeret infografik i sidehoved ---------- */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .page-head.has-media .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(1.5rem,4vw,3.5rem)}

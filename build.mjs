@@ -158,7 +158,7 @@ function layout({ path, title, desc, body, schema = [], crumbs, cta = true }) {
 <div class="topbar"><div class="wrap"><div class="l"><span>${ico('bolt')}Hurtig udrykning på hele Sydsjælland</span><span>${ico('noPoison')}Ingen gift i naturen</span><span>${ico('paw')}Sikkert for børn og kæledyr</span></div><span>${ico('shield')}Autoriseret skadedyrsbekæmper</span></div></div>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand brand-badge" href="/" aria-label="Rismosens Pest Control – forside"><img src="/assets/logo/badge-320.webp" srcset="/assets/logo/badge-160.webp 160w, /assets/logo/badge-320.webp 320w" sizes="110px" alt="Rismosens Pest Control – din autoriserede skadedyrsbekæmper" width="110" height="121"></a>
+    <a class="brand" href="/" aria-label="Rismosens Pest Control – forside"><img class="badge" src="/assets/logo/badge-160.webp" srcset="/assets/logo/badge-160.webp 160w, /assets/logo/badge-320.webp 320w" sizes="47px" alt="" width="47" height="52"><div><b>Rismosens <i>Pest Control</i></b><span>Autoriseret skadedyrsbekæmper</span></div></a>
     <button class="nav-toggle btn btn-sm" aria-expanded="false" aria-controls="nav">${ico('menu')}<span>Menu</span></button>
     <nav class="nav" id="nav" aria-label="Hovedmenu">
       ${NAV.map(([p, n]) => `<a href="${p}"${cur(p)}>${n}</a>`).join('\n      ')}
@@ -339,7 +339,7 @@ const snowCalc = `<div class="calc" data-calc="snow" id="sneberegner">
 const quiz = `<div class="calc" data-calc="quiz" id="skadedyrsguide"><div class="calc-head">${ico('search')}<div><h3>Hvilket skadedyr har jeg?</h3><p>To klik – så har du et kvalificeret bud.</p></div></div>${clickHint('Klik på dit svar')}<div class="quiz-body" aria-live="polite"><noscript>Guiden kræver JavaScript. Ring på ${TEL}, så hjælper vi dig med at finde ud af det.</noscript></div></div>`;
 
 const quickForm = `<section class="quick"><div class="wrap"><form name="ringmigop" method="POST" action="/tak/" data-netlify="true" netlify-honeypot="website">
-  <input type="hidden" name="form-name" value="ringmigop"><p class="hp"><label>Udfyld ikke <input name="website" tabindex="-1" autocomplete="off"></label></p>
+  <input type="hidden" name="form-name" value="ringmigop"><input type="hidden" name="subject" value="Ring mig op – rismosens.dk"><p class="hp"><label>Udfyld ikke <input name="website" tabindex="-1" autocomplete="off"></label></p>
   <strong>${ico('phone')}Bliv ringet op</strong>
   <select name="emne" aria-label="Hvad plager dig?"><option value="">Hvad plager dig?</option>${pests.map(p => `<option>${p.nav}</option>`).join('')}<option>Naturpleje / rydning</option><option>Snerydning</option><option>Andet</option></select>
   <input type="text" name="navn" placeholder="Dit navn" aria-label="Dit navn" required autocomplete="name">
@@ -839,6 +839,23 @@ page({
     <ul class="iconlist"><li>${ico('eye')}Hvad ser eller hører du – og hvor?</li><li>${ico('clock')}Hvor længe har det stået på?</li><li>${ico('home')}Bolig, sommerhus, landbrug eller erhverv?</li><li>${ico('search')}Tag gerne et billede, du kan sende</li></ul>
     <ul class="tags">${[...AREAS, 'Sydsjælland'].map(a => `<li>${ico('pin')}${a}</li>`).join('')}</ul>
   </div>
+</div></section>
+<section class="tint" id="skriv"><div class="wrap narrow">
+  <form class="calc" name="kontakt" method="POST" action="/tak/" data-netlify="true" netlify-honeypot="website">
+    <input type="hidden" name="form-name" value="kontakt">
+    <input type="hidden" name="subject" value="Besked fra rismosens.dk">
+    <div class="calc-head">${ico('mail')}<div><h3>Skriv til os</h3><p>Vi svarer hurtigst muligt.</p></div></div>
+    <p class="hp"><label>Udfyld ikke dette felt <input name="website" tabindex="-1" autocomplete="off"></label></p>
+    <div class="form-grid">
+      <div><label for="f-navn">Navn</label><input id="f-navn" type="text" name="navn" required autocomplete="name"></div>
+      <div><label for="f-tlf">Telefon</label><input id="f-tlf" type="tel" name="telefon" required autocomplete="tel"></div>
+      <div><label for="f-mail">E-mail</label><input id="f-mail" type="email" name="email" autocomplete="email"></div>
+      <div><label for="f-by">Postnr. og by</label><input id="f-by" type="text" name="by" autocomplete="address-level2"></div>
+      <div class="full"><label for="f-emne">Hvad drejer det sig om?</label><select id="f-emne" name="emne">${pests.map(p => `<option>${p.nav}</option>`).join('')}<option>Naturpleje / rydning</option><option>Vintertjeneste</option><option>Droneinspektion</option><option>Andet</option></select></div>
+      <div class="full"><label for="f-besked">Besked</label><textarea id="f-besked" name="besked" required placeholder="Fortæl kort, hvad du oplever"></textarea></div>
+      <div class="full"><button class="btn btn-y" type="submit">Send besked ${ico('arrow')}</button><p class="small muted" style="margin:.9rem 0 0">Dine oplysninger bruges kun til at besvare din henvendelse.</p></div>
+    </div>
+  </form>
 </div></section>`,
 });
 
