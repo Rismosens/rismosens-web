@@ -210,22 +210,23 @@
   });
 })();
 
-/* "Powered by Netlify"-skiltet (indsættes udefra) skal ligge bag Ring-knappen, ikke ovenpå. */
+/* "Powered by Netlify"-skiltet (en iframe, som Netlify indsætter) skal ligge bag Ring-knappen, ikke ovenpå. */
 (function () {
   var own = '.topbar,.site-head,main,.site-foot,.callbar';
-  function isBadge(el) {
-    if (el.nodeType !== 1 || el.matches('script,style,link') || el.closest(own)) return false;
-    var t = (el.textContent || '') + ' ' + (el.getAttribute('aria-label') || '') + ' ' + (el.getAttribute('title') || '') + ' ' + (el.id || '') + ' ' + el.className;
-    if (/netlify/i.test(t)) return true;
-    if (el.querySelector && el.querySelector('a[href*="netlify"],img[src*="netlify"],img[alt*="Netlify" i],iframe[src*="netlify"]')) return true;
-    return el.shadowRoot ? /netlify/i.test(el.shadowRoot.innerHTML) : false;
-  }
+  function foreign(el) { return el.nodeType === 1 && !el.closest(own) && !el.matches('script,style,link,template'); }
   function demote() {
-    [].forEach.call(document.body.children, function (el) {
-      if (isBadge(el)) el.style.setProperty('z-index', '1', 'important');
+    var els = [].slice.call(document.querySelectorAll('iframe,[id^="nl-"],[class^="nl-"],[id*="netlify" i],[class*="netlify" i]'));
+    [].forEach.call(document.body.children, function (el) { els.push(el); });
+    [].forEach.call(document.documentElement.children, function (el) { if (el !== document.body && el !== document.head) els.push(el); });
+    els.forEach(function (el) {
+      if (!foreign(el)) return;
+      var pos = getComputedStyle(el).position;
+      if (pos !== 'fixed' && pos !== 'sticky' && pos !== 'absolute' && el.tagName !== 'IFRAME') return;
+      for (var n = el; n && n !== document.documentElement && foreign(n); n = n.parentElement) n.style.setProperty('z-index', '1', 'important');
     });
   }
   demote();
-  new MutationObserver(demote).observe(document.body, { childList: true });
+  new MutationObserver(demote).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'id'] });
   addEventListener('load', demote);
+  [300, 1000, 3000].forEach(function (t) { setTimeout(demote, t); });
 })();
