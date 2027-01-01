@@ -157,7 +157,7 @@ const head = ({ crumbs, eyebrow, h1, lead }) => `<section class="page-head"><div
 const faqHtml = (faq) => `<div class="faq">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
 const faqSchema = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
 const callBox = (t = 'Har du brug for hjælp nu?') => `<div class="box dk"><h3>${t}</h3><p class="small" style="opacity:.8">Ring til Jes – du får en ærlig vurdering og en pris, før arbejdet begynder.</p><a class="btn btn-amber" href="${TEL_HREF}">${phoneIco}${TEL}</a><a class="btn btn-ghost" style="color:#f3efe4;border-color:rgba(243,239,228,.25)" href="/kontakt/">Send en besked</a></div>`;
-const promise = `<div class="box"><h3>Jes' løfter</h3><ul class="checks" style="margin:0"><li>Autoriseret skadedyrsbekæmper</li><li>Ingen gift i naturen eller vandmiljøet</li><li>Sikker for børn og kæledyr</li><li style="border:0">Klar pris, før jeg går i gang</li></ul></div>`;
+const promise = `<div class="box"><h3>Jes' løfter</h3><ul class="checks" style="margin:0"><li>Autoriseret skadedyrsbekæmper</li><li>Ingen gift i naturen eller vandmiljøet</li><li>Sikker for børn og kæledyr</li><li style="border:0">Klar pris, før vi går i gang</li></ul></div>`;
 
 /* ---------- Beregnere (genbruges på flere sider) ---------- */
 const ratCalc = `<div class="calc" data-calc="rats" id="rotteberegner">
@@ -259,8 +259,8 @@ page({
     <div class="hero-grid">
       <div>
         <p class="eyebrow">Autoriseret skadedyrsbekæmper · Vordingborg &amp; Sydsjælland</p>
-        <h1>Skadedyr? <em>Det klarer jeg</em> – uden gift i naturen.</h1>
-        <p class="lead">Jeg hedder Jes Nielsen. Jeg bekæmper rotter, mus, hvepse, muldvarpe og alt det andet, der ikke hører hjemme i dit hus, din have eller din virksomhed. Hurtigt, diskret – og uden at efterlade gift til rovfugle, kæledyr eller vandløb.</p>
+        <h1>Skadedyr? <em>Det klarer vi</em> – uden gift i naturen.</h1>
+        <p class="lead">Bag Rismosens Pest Control står Jes Nielsen. Vi bekæmper rotter, mus, hvepse, muldvarpe og alt det andet, der ikke hører hjemme i dit hus, din have eller din virksomhed. Hurtigt, diskret – og uden at efterlade gift til rovfugle, kæledyr eller vandløb.</p>
         <div class="cta-row">
           <a class="btn btn-amber" href="${TEL_HREF}">${phoneIco}Ring ${TEL}</a>
           <a class="btn btn-ghost" href="/priser/">Se priser for 2027</a>
@@ -275,7 +275,7 @@ page({
       <div><b>Autoriseret</b>skadedyrsbekæmper og S2-autoriseret</div>
       <div><b>Fangstgaranti</b>på muldvarpe i din have</div>
       <div><b>Hurtig udrykning</b>i hele Sydsjælland, året rundt</div>
-      <div><b>Faste priser</b>du kender, før jeg går i gang</div>
+      <div><b>Faste priser</b>du kender, før vi går i gang</div>
     </div>
   </div>
 </section>
@@ -288,8 +288,8 @@ page({
     </div>
     <div class="story">
       <article><div><h3>Et tegn, du ikke kan ryste af dig</h3><p>En kradsen bag væggen klokken tre om natten. Et nyt jordskud midt på plænen. Hvepse, der flyver i fast rutefart ind under tagudhænget. Du ved godt, at det ikke går over af sig selv.</p></div></article>
-      <article><div><h3>Ét opkald</h3><p>Du ringer på ${TEL} og fortæller, hvad du ser og hører. Ofte kan jeg allerede i telefonen sige, hvad det drejer sig om, hvad det koster, og hvornår jeg kan være der.</p></div></article>
-      <article><div><h3>Jeg finder årsagen – ikke kun dyret</h3><p>Jeg gennemgår stedet, finder adgangsvejene og vælger den metode, der passer: fælder, regulering eller målrettet behandling. Aldrig gift lagt ud i naturen.</p></div></article>
+      <article><div><h3>Ét opkald</h3><p>Du ringer på ${TEL} og fortæller, hvad du ser og hører. Ofte kan vi allerede i telefonen sige, hvad det drejer sig om, hvad det koster, og hvornår vi kan være der.</p></div></article>
+      <article><div><h3>Vi finder årsagen – ikke kun dyret</h3><p>Vi gennemgår stedet, finder adgangsvejene og vælger den metode, der passer: fælder, regulering eller målrettet behandling. Aldrig gift lagt ud i naturen.</p></div></article>
       <article><div><h3>Ro i huset igen</h3><p>Når problemet er løst, får du råd om, hvordan du undgår, at det kommer tilbage – lukning af adgangsveje, sikring af bygningen og en serviceaftale, hvis det giver mening.</p></div></article>
     </div>
   </div>
@@ -314,12 +314,12 @@ page({
       <div>
         <p class="eyebrow">Overbevisningen</p>
         <p class="bigquote">Gift forsvinder ikke, bare fordi rotten gør. <em>Den vandrer videre</em> – til uglen, ræven, katten og åen.</p>
-        <p class="lead" style="margin-top:1.6rem">Derfor arbejder jeg uden gift i naturen og vandmiljøet. Udendørs regulerer jeg rotter med luftriffel og termisk sigte – hurtigt, humant og præcist. Muldvarpe, mosegrise og husmår fanges i fælder. Og bagefter lukker vi hullerne, så problemet ikke kommer igen.</p>
+        <p class="lead" style="margin-top:1.6rem">Derfor arbejder vi uden gift i naturen og vandmiljøet. Udendørs regulerer vi rotter med luftriffel og termisk sigte – hurtigt, humant og præcist. Muldvarpe, mosegrise og husmår fanges i fælder. Og bagefter lukker vi hullerne, så problemet ikke kommer igen.</p>
         <div class="cta-row"><a class="btn btn-amber" href="/giftfri-metode/">Læs om metoden</a></div>
       </div>
     </div>
     <div class="principles">
-      <div><h3>Præcist frem for bredt</h3><p>Jeg går efter det dyr, der er problemet – ikke alt det liv, der tilfældigvis er i nærheden.</p></div>
+      <div><h3>Præcist frem for bredt</h3><p>Vi går efter det dyr, der er problemet – ikke alt det liv, der tilfældigvis er i nærheden.</p></div>
       <div><h3>Humant frem for langsomt</h3><p>Et skadedyr skal aflives hurtigt. Ikke dø over flere dage bag en væg.</p></div>
       <div><h3>Årsag frem for symptom</h3><p>Forebyggelse, sikring af bygninger og lukning af adgangsveje er en del af opgaven.</p></div>
     </div>
@@ -341,7 +341,7 @@ page({
     <div class="sec-head"><div><p class="eyebrow">Forløbet</p><h2>Fra første opkald til <em>løst problem.</em></h2></div><p class="lead">Ingen overraskelser. Du ved, hvad der skal ske, og hvad det koster.</p></div>
     <ol class="steps">
       <li><h3>Ring eller skriv</h3><p>Fortæl, hvad du oplever. Du får en vurdering og en pris med det samme.</p></li>
-      <li><h3>Inspektion</h3><p>Jeg finder ud af, hvilket dyr det er, hvor mange – og hvordan de kommer ind.</p></li>
+      <li><h3>Inspektion</h3><p>Vi finder ud af, hvilket dyr det er, hvor mange – og hvordan de kommer ind.</p></li>
       <li><h3>Bekæmpelse</h3><p>Effektive og lovlige metoder, valgt efter stedet. Uden gift i naturen.</p></li>
       <li><h3>Sikring</h3><p>Adgangsveje lukkes, og du får konkrete råd, så de ikke vender tilbage.</p></li>
     </ol>
@@ -350,7 +350,7 @@ page({
 
 <section>
   <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Fra skadedyr til naturpleje</p><h2>Jeg klarer også <em>det, der gror og det, der falder.</em></h2></div><p class="lead">Mange kunder begynder med et hvepsebo og ender med at ringe, når brombærrene har overtaget skellet, eller sneen lukker indkørslen.</p></div>
+    <div class="sec-head"><div><p class="eyebrow">Fra skadedyr til naturpleje</p><h2>Vi klarer også <em>det, der gror og det, der falder.</em></h2></div><p class="lead">Mange kunder begynder med et hvepsebo og ender med at ringe, når brombærrene har overtaget skellet, eller sneen lukker indkørslen.</p></div>
     <div class="cards">
       <div class="card"><h3>Rydning og naturpleje</h3><p>Fjernstyret slagleklipper på bælter til græs, brombær, krat og siv – også hvor det er stejlt og vådt. Bekæmpelse af vild pastinak og pleje af naturarealer til vildtet.</p><a class="arrow" href="/naturpleje/">Se naturpleje</a></div>
       <div class="card"><h3>Vintertjeneste</h3><p>Snerydning, saltning og grusning med ATV og sneslynge. Beredskab døgnet rundt fra 1. november til 31. marts – for både parcelhuse, virksomheder og boligforeninger.</p><a class="arrow" href="/vintertjeneste/">Se vintertjeneste</a></div>
@@ -363,9 +363,9 @@ page({
   <div class="wrap">
     <div class="split top">
       <div>
-        <p class="eyebrow">Hvor arbejder jeg?</p>
+        <p class="eyebrow">Hvor arbejder vi?</p>
         <h2>Lokalt i Vordingborg og <em>på hele Sydsjælland.</em></h2>
-        <p class="lead">Jeg kører dagligt i ${AREAS.slice(0, 4).join(', ')} og på Møn – og i omegnen, når der er brug for det. Lokal service betyder kort vej, når det haster.</p>
+        <p class="lead">Vi kører dagligt i ${AREAS.slice(0, 4).join(', ')} og på Møn – og i omegnen, når der er brug for det. Lokal service betyder kort vej, når det haster.</p>
         <ul class="tags">${[...AREAS, 'Sydsjælland'].map(a => `<li>${a}</li>`).join('')}</ul>
       </div>
       <div>
@@ -415,7 +415,7 @@ page({
   body: `${head({ crumbs: [['Skadedyrsbekæmpelse', '/skadedyrsbekaempelse/']], eyebrow: 'Skadedyrsbekæmpelse', h1: 'Alle skadedyr. <em>Én telefon.</em>', lead: 'Uanset om du er privat boligejer, landmand, virksomhed eller sommerhusejer, får du hurtig udrykning, professionel rådgivning og en løsning, der holder. Vælg dit skadedyr herunder.' })}
 <section style="padding-top:0"><div class="wrap">
   <div class="grid">${pests.map((p, i) => `<a href="/${p.slug}/"><span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${p.nav}</h3><p>${p.teaser}</p><div class="pr"><span>${p.from}</span><span>Læs mere</span></div></a>`).join('')}</div>
-  <p class="mt muted">Har du et andet skadedyr? Jeg bekæmper også andre arter efter aftale – ring på <a href="${TEL_HREF}">${TEL}</a>.</p>
+  <p class="mt muted">Har du et andet skadedyr? Vi bekæmper også andre arter efter aftale – ring på <a href="${TEL_HREF}">${TEL}</a>.</p>
 </div></section>
 <section class="tint"><div class="wrap">${quiz}</div></section>
 <section><div class="wrap">
@@ -440,7 +440,7 @@ for (const p of pests) {
     <h2>Tegn på ${p.signsOf}</h2>
     <ul>${p.signs.map(s => `<li>${s}</li>`).join('')}</ul>
     ${p.note ? `<div class="note">${p.note}</div>` : ''}
-    <h2>Sådan gør jeg</h2>
+    <h2>Sådan gør vi</h2>
     ${p.method}
     ${p.photos ? `<div class="gallery mt">${p.photos.map(k => `<figure>${IMG[k]({ sizes: '(max-width:860px) 50vw, 25vw' })}</figure>`).join('')}</div>${p.photoCap ? `<p class="cap">${p.photoCap}</p>` : ''}` : ''}
     <h2>Priser 2027</h2>
@@ -460,29 +460,29 @@ ${p.slug === 'rottebekaempelse' ? `<section class="tint"><div class="wrap">${rat
 const giftFaq = [
   ['Virker bekæmpelse uden gift lige så godt?', 'Ja – og ofte bedre på den lange bane. Gift fjerner dyrene, men ikke årsagen. Når adgangsvejene lukkes, og bestanden reguleres målrettet, løser man problemet i stedet for at udskyde det.'],
   ['Hvorfor er rottegift et problem for naturen?', 'De mest brugte rottegifte virker langsomt. En forgiftet gnaver lever i flere dage og bliver et let bytte. Sådan ender giften i ugler, rovfugle, ræve, mår og katte – det kaldes sekundær forgiftning, og danske undersøgelser har fundet rester af rottegift i en stor del af de undersøgte rovdyr og rovfugle.'],
-  ['Bruger I slet ingen bekæmpelsesmidler?', 'Jeg lægger ikke gift ud i naturen eller vandmiljøet. Ved fx hvepsebo, myrer og sprøjteopgaver bruges godkendte midler målrettet, i små mængder og kun dér, hvor de skal virke – udført med autorisation.'],
+  ['Bruger I slet ingen bekæmpelsesmidler?', 'Vi lægger ikke gift ud i naturen eller vandmiljøet. Ved fx hvepsebo, myrer og sprøjteopgaver bruges godkendte midler målrettet, i små mængder og kun dér, hvor de skal virke – udført med autorisation.'],
   ['Er luftriffel en lovlig metode til rotter?', 'Ja. Regulering udføres med de nødvendige tilladelser og efter gældende regler. Med termisk sigte kan rotterne ses i mørke, og hvert skud afgives kontrolleret og præcist.'],
 ];
 page({
   path: '/giftfri-metode/', title: 'Skadedyrsbekæmpelse uden gift i naturen | Rismosens Pest Control',
   desc: 'Ingen gift i naturen eller vandmiljøet. Læs hvorfor Jes Nielsen bekæmper rotter med luftriffel og termisk sigte, fælder og sikring – sikkert for børn og kæledyr.',
   crumbs: [['Uden gift', '/giftfri-metode/']], schema: [faqSchema(giftFaq)],
-  body: `${head({ crumbs: [['Uden gift', '/giftfri-metode/']], eyebrow: 'Metode og overbevisning', h1: 'Ingen gift i naturen <em>eller vandmiljøet.</em>', lead: 'Det står på alt, hvad jeg sender ud – og det er ikke et slogan. Det er en beslutning om, hvordan arbejdet skal gøres. Her er hvorfor, og hvad jeg gør i stedet.' })}
+  body: `${head({ crumbs: [['Uden gift', '/giftfri-metode/']], eyebrow: 'Metode og overbevisning', h1: 'Ingen gift i naturen <em>eller vandmiljøet.</em>', lead: 'Det står på alt, hvad vi sender ud – og det er ikke et slogan. Det er en beslutning om, hvordan arbejdet skal gøres. Her er hvorfor, og hvad vi gør i stedet.' })}
 <section style="padding-top:0"><div class="wrap split top">
   <div class="prose">
     <h2>Giften stopper ikke ved rotten</h2>
     <p>Klassisk rottegift er blodfortyndende og virker langsomt. Det er med vilje: Rotten skal ikke nå at forbinde maddingen med faren. Men det betyder også, at en forgiftet rotte eller mus lever i dagevis – sløv, ude i det åbne og nem at fange.</p>
     <p>Den, der fanger den, får giften med. En ugle. En tårnfalk. En ræv, en husmår, naboens kat. Giften ophobes op gennem fødekæden, og danske undersøgelser har fundet rester af rottegift i en stor del af de rovfugle og rovdyr, man har undersøgt. Dyr, der dør ude, og gift, der ligger forkert, kan desuden ende i jord, dræn og vandløb.</p>
     <p>De dyr, giften rammer, er netop dem, der selv holder gnavere nede. Et uglepar tager et stort antal mus og rotter på et år – helt gratis.</p>
-    <h2>Det gør jeg i stedet</h2>
+    <h2>Det gør vi i stedet</h2>
     <h3>Luftriffel med termisk sigte</h3>
-    <p>Udendørs – på gårde, i lader, lagerhaller, på genbrugspladser og i dyrehaver – regulerer jeg rotter med luftriffel og termisk sigte, typisk aften og nat, når rotterne er fremme. Det termiske sigte viser dyrenes varme i mørket. Metoden er hurtig, human og præcis: Dyret dør med det samme, og der efterlades intet, som andre dyr kan blive syge af.</p>
+    <p>Udendørs – på gårde, i lader, lagerhaller, på genbrugspladser og i dyrehaver – regulerer vi rotter med luftriffel og termisk sigte, typisk aften og nat, når rotterne er fremme. Det termiske sigte viser dyrenes varme i mørket. Metoden er hurtig, human og præcis: Dyret dør med det samme, og der efterlades intet, som andre dyr kan blive syge af.</p>
     <h3>Fælder</h3>
-    <p>Muldvarpe, mosegrise, mus, husmår og tamduer bekæmpes med fælder. En fælde rammer kun det dyr, den er sat til, og den virker med det samme. På muldvarpe giver jeg fangstgaranti.</p>
+    <p>Muldvarpe, mosegrise, mus, husmår og tamduer bekæmpes med fælder. En fælde rammer kun det dyr, den er sat til, og den virker med det samme. På muldvarpe giver vi fangstgaranti.</p>
     <h3>Sikring og forebyggelse</h3>
     <p>Den mest giftfri bekæmpelse er den, der aldrig bliver nødvendig. Derfor hører rådgivning, sikring af bygninger og lukning af adgangsveje med til opgaven. Rotter og mus kommer, fordi der er føde, ly og en vej ind. Fjerner man det, bliver de væk.</p>
     <h3>Målrettet, når midler er nødvendige</h3>
-    <p>Et hvepsebo i hulmuren eller en myrekoloni under terrassen kan ikke fanges i en fælde. Her bruger jeg godkendte midler – målrettet, i små mængder og kun dér, hvor de skal virke. Jeg er S2-autoriseret, og det er din sikkerhed for, at det bliver gjort korrekt.</p>
+    <p>Et hvepsebo i hulmuren eller en myrekoloni under terrassen kan ikke fanges i en fælde. Her bruger vi godkendte midler – målrettet, i små mængder og kun dér, hvor de skal virke. Vi er S2-autoriserede, og det er din sikkerhed for, at det bliver gjort korrekt.</p>
     <div class="note"><p><strong>Kort sagt:</strong> Miljøvenlige løsninger. Sikkert for børn og kæledyr. Ingen gift i naturen eller vandmiljøet.</p></div>
   </div>
   <div style="display:grid;gap:1.5rem">
@@ -491,7 +491,7 @@ page({
   </div>
 </div></section>
 <section class="dark"><div class="wrap">
-  <p class="eyebrow">Tre principper</p><h2>Sådan vælger jeg <em>metode.</em></h2>
+  <p class="eyebrow">Tre principper</p><h2>Sådan vælger vi <em>metode.</em></h2>
   <div class="principles">
     <div><h3>Præcist</h3><p>Indsatsen skal ramme skadedyret – ikke pindsvinet, uglen eller hunden.</p></div>
     <div><h3>Humant</h3><p>Dyr skal aflives hurtigt og uden unødig lidelse. Også skadedyr.</p></div>
@@ -543,14 +543,14 @@ page({
   <div class="cards">
     <div class="card"><h3>Vild pastinak</h3><p>En invasiv plante, der breder sig hurtigt langs veje og på åbne arealer og skygger alt andet væk. Plantesaften kan give forbrændinger på huden i sollys. Bekæmpelsen skåner biodiversiteten og giver hjemmehørende arter lyset tilbage.</p></div>
     <div class="card"><h3>Naturarealer til vildtet</h3><p>Pleje og åbning af arealer, så der opstår lysninger, spor og dækning til gavn for vildtet – og for alt det, der lever af det samme.</p></div>
-    <div class="card"><h3>Sprøjtning – S2-autoriseret</h3><p>Hvor det er den rigtige løsning, udfører jeg sprøjtning af ukrudt, svampe og skadedyr. Med S2-autorisation, de rigtige midler og den rigtige dosering. Ring for tilbud.</p></div>
+    <div class="card"><h3>Sprøjtning – S2-autoriseret</h3><p>Hvor det er den rigtige løsning, udfører vi sprøjtning af ukrudt, svampe og skadedyr. Med S2-autorisation, de rigtige midler og den rigtige dosering. Ring for tilbud.</p></div>
   </div>
 </div></section>
 <section id="drone"><div class="wrap split">
   <div>
     <p class="eyebrow">Droneinspektion</p>
     <h2>Se det hele <em>fra oven.</em></h2>
-    <p class="lead">Jeg er dronepilot, og en drone ser det, man ikke kan se fra jorden: tagrygge, skorstene, tagrender, store haller og arealer, der er svære at overskue.</p>
+    <p class="lead">Jes er dronepilot, og en drone ser det, man ikke kan se fra jorden: tagrygge, skorstene, tagrender, store haller og arealer, der er svære at overskue.</p>
     <ul class="checks"><li>Inspektion af tage og bygninger</li><li>Overblik over arealer før og efter rydning</li><li>Lokalisering af bo, skader og adgangsveje i højden</li></ul>
     <p><strong>Droneinspektion: 2.000 kr.</strong> (efter aftale)</p>
   </div>
@@ -564,7 +564,7 @@ page({
   desc: 'Snerydning, saltning og grusning i Vordingborg, Nyråd, Ørslev, Præstø og på Møn. Parcelhus fra 1.000 kr. Abonnement til virksomheder og boligforeninger. Beredskab døgnet rundt.',
   crumbs: [['Vintertjeneste', '/vintertjeneste/']],
   schema: [{ '@type': 'Service', name: 'Snerydning og glatførebekæmpelse', provider: { '@id': SITE + '/#virksomhed' }, areaServed: AREAS }],
-  body: `${head({ crumbs: [['Vintertjeneste', '/vintertjeneste/']], eyebrow: 'Vintertjeneste · 1. november – 31. marts', h1: 'Når sneen falder, <em>er jeg kørt.</em>', lead: 'Snerydning og glatførebekæmpelse for parcelhuse, virksomheder og boligforeninger i Vordingborg, Nyråd, Ørslev, Præstø og på Møn. Beredskab døgnet rundt i hele vintersæsonen.' })}
+  body: `${head({ crumbs: [['Vintertjeneste', '/vintertjeneste/']], eyebrow: 'Vintertjeneste · 1. november – 31. marts', h1: 'Når sneen falder, <em>er vi kørt.</em>', lead: 'Snerydning og glatførebekæmpelse for parcelhuse, virksomheder og boligforeninger i Vordingborg, Nyråd, Ørslev, Præstø og på Møn. Beredskab døgnet rundt i hele vintersæsonen.' })}
 <section style="padding-top:0"><div class="wrap">
   <div class="facts" style="margin-top:0">
     <div><b>Hurtig udrykning</b>Klar, når sneen falder</div>
@@ -573,7 +573,7 @@ page({
     <div><b>Fast kontakt</b>Du kender den, der kommer</div>
   </div>
   <div class="cards two mt-l">
-    <div class="card"><p class="eyebrow">Private</p><h3>Standard parcelhus</h3><p>Jeg rydder dit fortov med sneslynge til fast pris. Indkørsel kan tilkøbes.</p>
+    <div class="card"><p class="eyebrow">Private</p><h3>Standard parcelhus</h3><p>Vi rydder dit fortov med sneslynge til fast pris. Indkørsel kan tilkøbes.</p>
       <div class="tscroll"><table class="ptable"><tbody><tr><td>Rydning af fortov<small>Pr. gang, fast pris</small></td><td>1.000 kr.</td></tr><tr><td>Vinterabonnement<small>Inkl. saltning</small></td><td>3.500 kr.</td></tr><tr><td>Indkørsel</td><td>Merpris</td></tr></tbody></table></div>
       <p class="small muted" style="margin-top:1rem"><strong>Saml din vej</strong> – går I flere naboer sammen, får I et billigere tilbud.</p></div>
     <div class="card"><p class="eyebrow">Erhverv og boligforeninger</p><h3>Timepris</h3><p>Til enkeltopgaver og arealer, der ikke passer i en pakke.</p>
@@ -600,7 +600,7 @@ page({
     <ul class="checks narrow"><li>Udrykning efter aftale – fx ved 3 cm sne eller efter behov</li><li>Honda Foreman 520 ATV med 150 cm sneskovl</li><li>Fejet, brændstof og almindeligt slid</li><li>Prioriteret udrykning i hele vintersæsonen</li></ul>
   </div>
   <div class="mt-l">${snowCalc}</div>
-  <div class="note mt"><p><strong>Gratis besigtigelse.</strong> Jeg kommer gerne forbi og giver et uforpligtende tilbud. Ring på <a href="${TEL_HREF}">${TEL}</a>.</p></div>
+  <div class="note mt"><p><strong>Gratis besigtigelse.</strong> Vi kommer gerne forbi og giver et uforpligtende tilbud. Ring på <a href="${TEL_HREF}">${TEL}</a>.</p></div>
 </div></section>`,
 });
 
@@ -619,14 +619,14 @@ page({
   desc: 'Prisliste 2027: Rottebekæmpelse 1.500 kr., hvepsebo fra 1.200 kr., muldvarp fra 1.500 kr., myrer fra 1.500 kr., husmår 2.000 kr. Prøv prisberegneren og få et overslag.',
   crumbs: [['Priser', '/priser/']],
   schema: [{ '@type': 'OfferCatalog', name: 'Prisliste 2027', itemListElement: PR.flatMap(([, rows]) => rows).filter(r => /^\d/.test(r[1]) && !r[1].includes('time')).map(([n, p, s]) => ({ '@type': 'Offer', name: s ? `${n} (${s})` : n, price: p.replace(/\D/g, ''), priceCurrency: 'DKK' })) }],
-  body: `${head({ crumbs: [['Priser', '/priser/']], eyebrow: 'Prisliste 2027', h1: 'Klare priser. <em>Ingen overraskelser.</em>', lead: 'Du skal vide, hvad det koster, før jeg går i gang. Her er prislisten for 2027 – og en beregner, hvis du har brug for hjælp til mere end én ting.' })}
+  body: `${head({ crumbs: [['Priser', '/priser/']], eyebrow: 'Prisliste 2027', h1: 'Klare priser. <em>Ingen overraskelser.</em>', lead: 'Du skal vide, hvad det koster, før vi går i gang. Her er prislisten for 2027 – og en beregner, hvis du har brug for hjælp til mere end én ting.' })}
 <section style="padding-top:0"><div class="wrap">
   ${priceCalc}
   <div class="layout mt-l">
     <div>
       ${PR.map(([t, rows]) => `<div class="pgroup"><div class="tscroll"><table class="ptable"><caption>${t}</caption><tbody>${rows.map(([a, b, s]) => `<tr><td>${a}${s ? `<small>${s}</small>` : ''}</td><td>${b}</td></tr>`).join('')}</tbody></table></div></div>`).join('')}
       <div class="pgroup"><h3>Øvrige ydelser</h3><ul class="checks"><li>Udvidet inspektion og rådgivning</li><li>Forebyggelse og sikring af ejendomme</li><li>Serviceaftaler – privat og erhverv</li><li>Bekæmpelse af flere skadedyr – efter behov</li><li><a href="/vintertjeneste/">Vintertjeneste og snerydning</a> – se særskilte priser</li></ul></div>
-      <div class="note"><p><strong>Skræddersyet tilbud.</strong> Har du en større ejendom, flere skadedyr på én gang eller en opgave, der ikke står på listen? Kontakt mig, så finder vi en løsning og en pris, der passer.</p></div>
+      <div class="note"><p><strong>Skræddersyet tilbud.</strong> Har du en større ejendom, flere skadedyr på én gang eller en opgave, der ikke står på listen? Kontakt os, så finder vi en løsning og en pris, der passer.</p></div>
     </div>
     <aside class="aside">${callBox('Få en fast pris')}${promise}</aside>
   </div>
@@ -655,15 +655,15 @@ page({
   desc: 'Mød Jes Nielsen: autoriseret skadedyrsbekæmper, S2-autoriseret og dronepilot. Lokal i Vordingborg og på Sydsjælland – og overbevist om, at gift ikke hører hjemme i naturen.',
   crumbs: [['Om Jes', '/om-jes/']],
   schema: [{ '@type': 'Person', name: 'Jes Nielsen', jobTitle: 'Autoriseret skadedyrsbekæmper', worksFor: { '@id': SITE + '/#virksomhed' }, image: SITE + '/assets/img/jes-portraet.jpg' }],
-  body: `${head({ crumbs: [['Om Jes', '/om-jes/']], eyebrow: 'Manden bag', h1: 'Jes Nielsen. <em>Det er mig, du får fat i.</em>', lead: 'Rismosens Pest Control er et enmandsfirma. Det betyder, at den, der tager telefonen, også er den, der kommer – og den, der står inde for arbejdet bagefter.' })}
+  body: `${head({ crumbs: [['Om Jes', '/om-jes/']], eyebrow: 'Manden bag', h1: 'Jes Nielsen. <em>Det er ham, du får fat i.</em>', lead: 'Rismosens Pest Control er et enmandsfirma. Det betyder, at den, der tager telefonen, også er den, der kommer – og den, der står inde for arbejdet bagefter.' })}
 <section style="padding-top:0"><div class="wrap split top">
   <figure>${IMG.portraet({ eager: true })}</figure>
   <div class="prose">
     <h2>Fra skadedyr til naturpleje</h2>
-    <p>Jeg er autoriseret skadedyrsbekæmper og arbejder lokalt i Vordingborg og på Sydsjælland. Mine kunder er parcelhusejere, sommerhusejere, landmænd, virksomheder, genbrugspladser, rideskoler – og en dyrehave og en zoo ind imellem.</p>
-    <p>Det, de har til fælles, er, at de gerne vil af med et problem uden at få et nyt. Derfor arbejder jeg uden gift i naturen og vandmiljøet, og derfor bruger jeg lige så meget tid på at finde ud af, <em>hvorfor</em> dyrene er der, som på at fjerne dem.</p>
+    <p>Jes er autoriseret skadedyrsbekæmper, og vi arbejder lokalt i Vordingborg og på Sydsjælland. Vores kunder er parcelhusejere, sommerhusejere, landmænd, virksomheder, genbrugspladser, rideskoler – og en dyrehave og en zoo ind imellem.</p>
+    <p>Det, de har til fælles, er, at de gerne vil af med et problem uden at få et nyt. Derfor arbejder vi uden gift i naturen og vandmiljøet, og derfor bruger vi lige så meget tid på at finde ud af, <em>hvorfor</em> dyrene er der, som på at fjerne dem.</p>
     <h2>Mest tid udenfor</h2>
-    <p>Jeg har altid været mest udenfor. Det er nok også derfor, arbejdet er vokset: fra rotter og hvepsebo til rydning af krat og siv, pleje af naturarealer til vildtet, bekæmpelse af vild pastinak – og snerydning, når vinteren melder sig. Ét opkald, mange løsninger.</p>
+    <p>Jes har altid været mest udenfor. Det er nok også derfor, arbejdet er vokset: fra rotter og hvepsebo til rydning af krat og siv, pleje af naturarealer til vildtet, bekæmpelse af vild pastinak – og snerydning, når vinteren melder sig. Ét opkald, mange løsninger.</p>
     <h2>Papirerne i orden</h2>
     <ul class="checks"><li>Autoriseret skadedyrsbekæmper</li><li>S2-autoriseret til sprøjtning af ukrudt, svampe og skadedyr</li><li>Dronepilot – inspektion fra luften</li><li style="border:0">CVR-nr. ${CVR}</li></ul>
     <div class="cta-row"><a class="btn btn-amber" href="${TEL_HREF}">${phoneIco}Ring ${TEL}</a><a class="btn btn-ghost" href="/giftfri-metode/">Læs om metoden</a></div>
@@ -693,7 +693,7 @@ page({
   path: '/kontakt/', title: 'Kontakt – ring 50 50 14 95 | Rismosens Pest Control',
   desc: 'Kontakt Rismosens Pest Control på telefon 50 50 14 95 eller rismosen@gmail.com. Autoriseret skadedyrsbekæmper i Vordingborg, Præstø, Møn og på Sydsjælland.',
   crumbs: [['Kontakt', '/kontakt/']],
-  body: `${head({ crumbs: [['Kontakt', '/kontakt/']], eyebrow: 'Kontakt', h1: 'Ring i dag – <em>jeg hjælper året rundt.</em>', lead: 'Det hurtigste er at ringe. Fanger du mig ikke, er jeg sikkert ude hos en kunde – læg en besked eller skriv, så vender jeg tilbage.' })}
+  body: `${head({ crumbs: [['Kontakt', '/kontakt/']], eyebrow: 'Kontakt', h1: 'Ring i dag – <em>vi hjælper året rundt.</em>', lead: 'Det hurtigste er at ringe. Fanger du os ikke, er vi sikkert ude hos en kunde – læg en besked eller skriv, så vender vi tilbage.' })}
 <section style="padding-top:0"><div class="wrap split top">
   <div>
     <div class="box dk" style="padding:2rem"><p class="eyebrow" style="color:#f0c04f">Telefon</p><a href="${TEL_HREF}" style="font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.2rem);text-decoration:none;line-height:1;display:block">${TEL}</a><p style="margin:1.4rem 0 0;opacity:.8">E-mail: <a href="mailto:${MAIL}">${MAIL}</a><br>CVR-nr. ${CVR}<br>Jes Nielsen</p></div>
@@ -721,7 +721,7 @@ page({
 
 page({
   path: '/tak/', title: 'Tak for din besked | Rismosens Pest Control', desc: 'Tak for din henvendelse til Rismosens Pest Control.', noindex: true,
-  body: `<section class="page-head"><div class="wrap narrow"><p class="eyebrow">Modtaget</p><h1>Tak – <em>jeg vender tilbage.</em></h1><p class="lead">Din besked er sendt. Haster det, så ring på <a href="${TEL_HREF}">${TEL}</a>.</p><div class="cta-row"><a class="btn btn-ink" href="/">Til forsiden</a></div></div></section>`,
+  body: `<section class="page-head"><div class="wrap narrow"><p class="eyebrow">Modtaget</p><h1>Tak – <em>vi vender tilbage.</em></h1><p class="lead">Din besked er sendt. Haster det, så ring på <a href="${TEL_HREF}">${TEL}</a>.</p><div class="cta-row"><a class="btn btn-ink" href="/">Til forsiden</a></div></div></section>`,
 });
 page({
   path: '/404.html', title: 'Siden blev ikke fundet | Rismosens Pest Control', desc: 'Siden findes ikke.', noindex: true,
