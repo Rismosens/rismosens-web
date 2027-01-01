@@ -509,3 +509,9 @@ h1,h2{line-height:1.08}
 .ig-chain{gap:.8cqw}.ig-chain .ig-an{width:15.5cqw}.ig-chain i{font-size:5cqw}.ig-water{width:13cqw;height:13cqw}.ig-chain .ig-dot{width:4cqw;height:4cqw}
 .ig-zero strong{text-transform:none}
 .ig-stage{border-radius:17px 17px 0 0}
+/* Spring-links i sidehovedet på skadedyrssiderne */
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:1.6rem}
+.jump b{background:var(--yellow);color:var(--ink);border:var(--bd);border-radius:999px;padding:.3rem .9rem;font-family:var(--disp);font-weight:800;font-size:1.15rem;line-height:1.2;margin-right:.4rem}
+.jump a{border:1.5px solid rgba(251,246,228,.45);border-radius:999px;padding:.3rem .9rem;text-decoration:none;font-weight:600;font-size:.93rem}
+.jump a:hover{background:var(--cream);color:var(--ink)}
+@media(max-width:820px){.topbar .wrap>span{display:none}}

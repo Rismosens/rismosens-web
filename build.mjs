@@ -120,7 +120,7 @@ const business = {
   knowsAbout: ['Rottebekæmpelse', 'Musebekæmpelse', 'Hvepsebo', 'Muldvarpebekæmpelse', 'Myrebekæmpelse', 'Husmår', 'Naturpleje', 'Snerydning'],
 };
 
-function layout({ path, title, desc, body, schema = [], crumbs }) {
+function layout({ path, title, desc, body, schema = [], crumbs, cta = true }) {
   const url = SITE + path;
   const graph = [{ '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: 'Rismosens Pest Control', inLanguage: 'da-DK' }, business, ...schema];
   if (crumbs) graph.push({ '@type': 'BreadcrumbList', itemListElement: [['Forside', '/'], ...crumbs].map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + p })) });
@@ -155,7 +155,7 @@ function layout({ path, title, desc, body, schema = [], crumbs }) {
 </head>
 <body>
 <a class="skip" href="#indhold">Spring til indhold</a>
-<div class="topbar"><div class="wrap"><div class="l"><span>${ico('bolt')}Hurtig udrykning på hele Sydsjælland</span><span>${ico('noPoison')}Ingen gift i naturen</span><span>${ico('paw')}Sikkert for børn og kæledyr</span></div><span>${ico('phone')}Ring <a href="${TEL_HREF}">${TEL}</a></span></div></div>
+<div class="topbar"><div class="wrap"><div class="l"><span>${ico('bolt')}Hurtig udrykning på hele Sydsjælland</span><span>${ico('noPoison')}Ingen gift i naturen</span><span>${ico('paw')}Sikkert for børn og kæledyr</span></div><span>${ico('shield')}Autoriseret skadedyrsbekæmper</span></div></div>
 <header class="site-head">
   <div class="wrap">
     <a class="brand brand-badge" href="/" aria-label="Rismosens Pest Control – forside"><img src="/assets/logo/badge-320.webp" srcset="/assets/logo/badge-160.webp 160w, /assets/logo/badge-320.webp 320w" sizes="110px" alt="Rismosens Pest Control – din autoriserede skadedyrsbekæmper" width="110" height="121"></a>
@@ -169,7 +169,7 @@ function layout({ path, title, desc, body, schema = [], crumbs }) {
 <main id="indhold">
 ${body}
 </main>
-<section class="cta" aria-labelledby="cta-h">
+${cta ? `<section class="cta" aria-labelledby="cta-h">
   <div class="wrap">
     <div>
       <h2 id="cta-h">Ét opkald – mange løsninger.</h2>
@@ -181,7 +181,7 @@ ${body}
       <a class="mail" href="mailto:${MAIL}">${MAIL}</a>
     </div>
   </div>
-</section>
+</section>` : ''}
 <footer class="site-foot">
   <div class="wrap">
     <div class="cols">
@@ -200,7 +200,7 @@ ${body}
     <div class="legal"><span>© ${new Date().getFullYear()} Rismosens Pest Control · CVR ${CVR}</span><span>Autoriseret skadedyrsbekæmper · S2-autoriseret · Billeder er illustrationer</span></div>
   </div>
 </footer>
-<div class="callbar"><a class="btn btn-y" href="${TEL_HREF}">${ico('phone')}Ring ${TEL}</a><a class="btn btn-o" href="mailto:${MAIL}">${ico('mail')}Skriv</a></div>
+<div class="callbar"><a class="btn btn-y" href="${TEL_HREF}">${ico('phone')}Ring ${TEL}</a></div>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>`;
@@ -209,10 +209,10 @@ ${body}
 const pages = [];
 const page = p => pages.push(p);
 const crumbsHtml = (c) => `<nav class="crumbs" aria-label="Brødkrumme"><a href="/">Forside</a>${c.map(([n, p], i) => i === c.length - 1 ? ` / <span>${n}</span>` : ` / <a href="${p}">${n}</a>`).join('')}</nav>`;
-const head = ({ crumbs, eyebrow, eIco = 'shield', h1, lead, art, logoArt, media, cta = true }) => `<section class="page-head${media ? ' has-media' : ''}"><div class="wrap"><div>${crumbsHtml(crumbs)}<p class="eyebrow">${ico(eIco)}${eyebrow}</p><h1>${h1}</h1><p class="lead">${lead}</p>${cta ? `<div class="cta-row"><a class="btn btn-y" href="${TEL_HREF}">${ico('phone')}Ring ${TEL}</a><a class="btn btn-ghost" href="mailto:${MAIL}">${ico('mail')}Skriv til os</a></div>` : ''}</div>${media ? media : logoArt ? `<div class="ph-logo">${badge(260)}</div>` : art ? `<div class="ph-ill">${art}</div>` : ''}</div></section>`;
+const head = ({ crumbs, eyebrow, eIco = 'shield', h1, lead, art, logoArt, media, extra = '' }) => `<section class="page-head${media ? ' has-media' : ''}"><div class="wrap"><div>${crumbsHtml(crumbs)}<p class="eyebrow">${ico(eIco)}${eyebrow}</p><h1>${h1}</h1><p class="lead">${lead}</p>${extra}</div>${media ? media : logoArt ? `<div class="ph-logo">${badge(260)}</div>` : art ? `<div class="ph-ill">${art}</div>` : ''}</div></section>`;
 const faqHtml = (faq) => `<div class="faq">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
 const faqSchema = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
-const callBox = (t = 'Brug for hjælp nu?') => `<div class="box dk"><h3>${t}</h3><p class="small" style="opacity:.85">Ring til os – du får en ærlig vurdering og en pris, før arbejdet begynder.</p><a class="btn btn-y" href="${TEL_HREF}">${ico('phone')}${TEL}</a><a class="btn btn-o" href="mailto:${MAIL}">${ico('mail')}Send en mail</a></div>`;
+const callBox = (t = 'Er du i tvivl?') => `<div class="box dk"><h3>${t}</h3><p class="small" style="opacity:.85">En kort snak afklarer det meste. Du får en ærlig vurdering og en pris, før arbejdet begynder.</p><a class="btn btn-y" href="${TEL_HREF}">${ico('phone')}${TEL}</a></div>`;
 const promise = `<div class="box"><h3>Vores løfter</h3><ul class="checks" style="margin:0"><li>Autoriseret skadedyrsbekæmper</li><li>Ingen gift i naturen eller vandmiljøet</li><li>Sikkert for børn og kæledyr</li><li>Klar pris, før vi går i gang</li></ul></div>`;
 const pestGrid = () => `<div class="pgrid">${pests.map(p => `<a class="pcard" href="/${p.slug}/" style="--c:${PX[p.slug].c}"><span class="price">${p.from}</span><div class="top">${ill(PX[p.slug].ill, 256)}</div><div class="bd"><h3>${p.nav}</h3><p>${p.teaser}</p><span class="more">Se tegn og pris ${ico('arrow')}</span></div></a>`).join('')}</div>`;
 const dragHint = `<p class="hint-row">${ico('drag')}Træk i håndtaget</p>`;
@@ -388,7 +388,7 @@ page({
       <h1>Skadedyr? <span class="hl">Det klarer vi.</span></h1>
       <p class="lead">Rotter på loftet, hvepse ved terrassen eller muldvarpeskud midt på plænen? Rismosens Pest Control rykker hurtigt ud og løser det – <strong>uden gift i naturen</strong>.</p>
       <div class="cta-row">
-        <a class="btn btn-y" href="${TEL_HREF}">${ico('phone')}Ring ${TEL}</a>
+        <a class="btn btn-y" href="#skadedyr">${ico('target')}Find dit skadedyr</a>
         <a class="btn btn-o" href="/priser/">${ico('tag')}Se priser</a>
       </div>
       <ul class="hero-checks">
@@ -459,7 +459,7 @@ ${quickForm}
 <section class="yel stats"><div class="wrap">
   <div><b>0 g</b><span>gift lagt ud i naturen</span></div>
   <div><b>9+</b><span>skadedyr, vi bekæmper</span></div>
-  <div><b>1</b><span>opkald – mange løsninger</span></div>
+  <div><b>1.200 kr.</b><span>faste priser fra</span></div>
   <div><b>24/7</b><span>vinterberedskab nov.–marts</span></div>
 </div></section>
 
@@ -558,20 +558,20 @@ for (const p of pests) {
   page({
     path: `/${p.slug}/`, title: p.title, desc: p.desc, crumbs: c,
     schema: [faqSchema(p.faq), { '@type': 'Service', name: p.service, serviceType: p.service, provider: { '@id': SITE + '/#virksomhed' }, areaServed: [...AREAS, 'Sydsjælland'], url: `${SITE}/${p.slug}/` }],
-    body: `${head({ crumbs: c, eyebrow: p.eyebrow, eIco: 'target', h1: p.h1.replace('<em>', '<span class="hl">').replace('</em>', '</span>'), lead: p.lead, art: ill(x.ill, 512) })}
+    body: `${head({ crumbs: c, eyebrow: p.eyebrow, eIco: 'target', h1: p.h1.replace('<em>', '<span class="hl">').replace('</em>', '</span>'), lead: p.lead, art: ill(x.ill, 512), extra: `<nav class="jump" aria-label="På denne side"><b>${p.from}</b><a href="#tegn">Tegn</a><a href="#metode">Sådan gør vi</a><a href="#priser">Priser</a><a href="#svar">Spørgsmål</a></nav>` })}
 <section><div class="wrap layout">
   <div class="prose">
-    <h2>Tegn på ${p.signsOf}</h2>
+    <h2 id="tegn">Tegn på ${p.signsOf}</h2>
     <ul class="signs">${p.signs.map((s, i) => `<li>${ico(SIGN_ICO[i % SIGN_ICO.length])}<span>${s}</span></li>`).join('')}</ul>
     ${p.note ? `<div class="note">${ico('alert')}<div>${p.note}</div></div>` : ''}
-    <h2>Sådan gør vi</h2>
+    <h2 id="metode">Sådan gør vi</h2>
     ${x.photo ? `<figure class="photo" style="margin:0 0 1.8rem">${IMG[x.photo]({ sizes: '(max-width:960px) 100vw, 55vw' })}</figure>` : ''}
     ${p.method}
     ${p.photos ? `<div class="gallery mt">${p.photos.map(k => IMG[k] ? `<figure>${IMG[k]({ sizes: '(max-width:860px) 50vw, 25vw' })}</figure>` : '').join('')}</div>${p.photoCap ? `<p class="cap">${p.photoCap}</p>` : ''}` : ''}
-    <h2>Priser 2027</h2>
+    <h2 id="priser">Priser 2027</h2>
     <div class="tscroll"><table class="ptable"><thead><tr><th>Ydelse</th><th>Pris</th></tr></thead><tbody>${p.prices.map(([a, b, s]) => `<tr><td>${a}${s ? `<small>${s}</small>` : ''}</td><td>${b}</td></tr>`).join('')}</tbody></table></div>
     <p class="small muted" style="margin-top:.8rem">Større eller særlige opgaver får et skræddersyet tilbud. Se hele <a href="/priser/">prislisten</a>.</p>
-    <h2>Spørgsmål og svar</h2>
+    <h2 id="svar">Spørgsmål og svar</h2>
     ${faqHtml(p.faq)}
   </div>
   <aside class="aside">${callBox()}${promise}<div class="box"><h3>Andre skadedyr</h3><ul class="checks" style="margin:0">${others.map(o => `<li><a href="/${o.slug}/">${o.nav}</a></li>`).join('')}</ul></div></aside>
@@ -629,7 +629,7 @@ page({
   path: '/giftfri-metode/', title: 'Skadedyrsbekæmpelse uden gift i naturen | Rismosens Pest Control',
   desc: 'Ingen gift i naturen eller vandmiljøet. Læs hvorfor vi bekæmper rotter med luftriffel og termisk sigte, fælder og sikring – sikkert for børn og kæledyr.',
   crumbs: [['Uden gift', '/giftfri-metode/']], schema: [faqSchema(giftFaq)],
-  body: `${head({ crumbs: [['Uden gift', '/giftfri-metode/']], eyebrow: 'Metode og overbevisning', eIco: 'noPoison', h1: 'Ingen gift i naturen <span class="hl">eller vandmiljøet.</span>', lead: 'Det står på alt, hvad vi sender ud – og det er ikke et slogan. Det er en beslutning om, hvordan arbejdet skal gøres. Se hvorfor på 20 sekunder.', media: giftFilm, cta: false })}
+  body: `${head({ crumbs: [['Uden gift', '/giftfri-metode/']], eyebrow: 'Metode og overbevisning', eIco: 'noPoison', h1: 'Ingen gift i naturen <span class="hl">eller vandmiljøet.</span>', lead: 'Det står på alt, hvad vi sender ud – og det er ikke et slogan. Det er en beslutning om, hvordan arbejdet skal gøres. Se hvorfor på 20 sekunder.', media: giftFilm })}
 <section><div class="wrap">
   <div class="split">
     <div class="prose">
@@ -828,7 +828,7 @@ page({
 page({
   path: '/kontakt/', title: 'Kontakt – ring 50 50 14 95 | Rismosens Pest Control',
   desc: 'Kontakt Rismosens Pest Control på telefon 50 50 14 95 eller rismosen@gmail.com. Autoriseret skadedyrsbekæmper i Vordingborg, Præstø, Møn og på Sydsjælland.',
-  crumbs: [['Kontakt', '/kontakt/']],
+  crumbs: [['Kontakt', '/kontakt/']], cta: false,
   body: `<section class="page-head page-head-slim"><div class="wrap"><h1>Ring i dag – <span class="hl">vi hjælper året rundt.</span></h1></div></section>
 <section><div class="wrap split top">
   <figure class="photo">${IMG.telefon({ sizes: '(max-width:860px) 90vw, 40vw' })}</figure>
@@ -844,7 +844,7 @@ page({
 });
 
 page({
-  path: '/tak/', title: 'Tak for din besked | Rismosens Pest Control', desc: 'Tak for din henvendelse til Rismosens Pest Control.', noindex: true,
+  path: '/tak/', title: 'Tak for din besked | Rismosens Pest Control', desc: 'Tak for din henvendelse til Rismosens Pest Control.', noindex: true, cta: false,
   body: `<section class="page-head"><div class="wrap"><div><p class="eyebrow">${ico('check')}Modtaget</p><h1>Tak – <span class="hl">vi vender tilbage.</span></h1><p class="lead">Din besked er sendt. Haster det, så ring på <a href="${TEL_HREF}">${TEL}</a>.</p><div class="cta-row"><a class="btn btn-y" href="/">Til forsiden</a></div></div></div></section>`,
 });
 page({
