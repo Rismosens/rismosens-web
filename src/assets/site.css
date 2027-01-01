@@ -431,3 +431,4 @@ h1,h2{line-height:1.08}
 .hero-photo .seal{left:auto;right:-1.6rem;top:12%;width:12rem;height:12rem}
 .hero-photo .seal b{font-size:1.55rem}
 @media(max-width:900px){.hero-photo .seal{right:-.6rem;width:9rem;height:9rem}.hero-photo .seal b{font-size:1.15rem}}
+.bigtel{display:inline-flex;align-items:center;gap:.25em;font-family:var(--disp);font-weight:800;font-size:clamp(3.2rem,8vw,6rem);line-height:1;text-decoration:none;color:var(--ink);white-space:nowrap;margin:.1em 0 .25em}.bigtel .ico{width:.7em;height:.7em;background:var(--yellow);border:var(--bd);border-radius:50%;padding:.13em}

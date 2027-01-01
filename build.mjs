@@ -200,7 +200,7 @@ ${body}
     <div class="legal"><span>© ${new Date().getFullYear()} Rismosens Pest Control · CVR ${CVR}</span><span>Autoriseret skadedyrsbekæmper · S2-autoriseret · Billeder er illustrationer</span></div>
   </div>
 </footer>
-<div class="callbar"><a class="btn btn-y" href="${TEL_HREF}">${ico('phone')}Ring ${TEL}</a><a class="btn btn-o" href="/kontakt/">${ico('mail')}Skriv</a></div>
+<div class="callbar"><a class="btn btn-y" href="${TEL_HREF}">${ico('phone')}Ring ${TEL}</a><a class="btn btn-o" href="mailto:${MAIL}">${ico('mail')}Skriv</a></div>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>`;
@@ -209,10 +209,10 @@ ${body}
 const pages = [];
 const page = p => pages.push(p);
 const crumbsHtml = (c) => `<nav class="crumbs" aria-label="Brødkrumme"><a href="/">Forside</a>${c.map(([n, p], i) => i === c.length - 1 ? ` / <span>${n}</span>` : ` / <a href="${p}">${n}</a>`).join('')}</nav>`;
-const head = ({ crumbs, eyebrow, eIco = 'shield', h1, lead, art, logoArt }) => `<section class="page-head"><div class="wrap"><div>${crumbsHtml(crumbs)}<p class="eyebrow">${ico(eIco)}${eyebrow}</p><h1>${h1}</h1><p class="lead">${lead}</p><div class="cta-row"><a class="btn btn-y" href="${TEL_HREF}">${ico('phone')}Ring ${TEL}</a><a class="btn btn-ghost" href="/kontakt/">${ico('mail')}Skriv til os</a></div></div>${logoArt ? `<div class="ph-logo">${badge(260)}</div>` : art ? `<div class="ph-ill">${art}</div>` : ''}</div></section>`;
+const head = ({ crumbs, eyebrow, eIco = 'shield', h1, lead, art, logoArt }) => `<section class="page-head"><div class="wrap"><div>${crumbsHtml(crumbs)}<p class="eyebrow">${ico(eIco)}${eyebrow}</p><h1>${h1}</h1><p class="lead">${lead}</p><div class="cta-row"><a class="btn btn-y" href="${TEL_HREF}">${ico('phone')}Ring ${TEL}</a><a class="btn btn-ghost" href="mailto:${MAIL}">${ico('mail')}Skriv til os</a></div></div>${logoArt ? `<div class="ph-logo">${badge(260)}</div>` : art ? `<div class="ph-ill">${art}</div>` : ''}</div></section>`;
 const faqHtml = (faq) => `<div class="faq">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
 const faqSchema = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
-const callBox = (t = 'Brug for hjælp nu?') => `<div class="box dk"><h3>${t}</h3><p class="small" style="opacity:.85">Ring til os – du får en ærlig vurdering og en pris, før arbejdet begynder.</p><a class="btn btn-y" href="${TEL_HREF}">${ico('phone')}${TEL}</a><a class="btn btn-o" href="/kontakt/">${ico('mail')}Send en besked</a></div>`;
+const callBox = (t = 'Brug for hjælp nu?') => `<div class="box dk"><h3>${t}</h3><p class="small" style="opacity:.85">Ring til os – du får en ærlig vurdering og en pris, før arbejdet begynder.</p><a class="btn btn-y" href="${TEL_HREF}">${ico('phone')}${TEL}</a><a class="btn btn-o" href="mailto:${MAIL}">${ico('mail')}Send en mail</a></div>`;
 const promise = `<div class="box"><h3>Vores løfter</h3><ul class="checks" style="margin:0"><li>Autoriseret skadedyrsbekæmper</li><li>Ingen gift i naturen eller vandmiljøet</li><li>Sikkert for børn og kæledyr</li><li>Klar pris, før vi går i gang</li></ul></div>`;
 const pestGrid = () => `<div class="pgrid">${pests.map(p => `<a class="pcard" href="/${p.slug}/" style="--c:${PX[p.slug].c}"><span class="price">${p.from}</span><div class="top">${ill(PX[p.slug].ill, 256)}</div><div class="bd"><h3>${p.nav}</h3><p>${p.teaser}</p><span class="more">Se tegn og pris ${ico('arrow')}</span></div></a>`).join('')}</div>`;
 const dragHint = `<p class="hint-row">${ico('drag')}Træk i håndtaget</p>`;
@@ -791,30 +791,17 @@ page({
   path: '/kontakt/', title: 'Kontakt – ring 50 50 14 95 | Rismosens Pest Control',
   desc: 'Kontakt Rismosens Pest Control på telefon 50 50 14 95 eller rismosen@gmail.com. Autoriseret skadedyrsbekæmper i Vordingborg, Præstø, Møn og på Sydsjælland.',
   crumbs: [['Kontakt', '/kontakt/']],
-  body: `${head({ crumbs: [['Kontakt', '/kontakt/']], eyebrow: 'Kontakt', eIco: 'phone', h1: 'Ring i dag – <span class="hl">vi hjælper året rundt.</span>', lead: 'Det hurtigste er at ringe. Fanger du os ikke, er vi sikkert ude hos en kunde – læg en besked eller skriv, så vender vi tilbage.', logoArt: true })}
+  body: `${head({ crumbs: [['Kontakt', '/kontakt/']], eyebrow: 'Kontakt', eIco: 'phone', h1: 'Ring i dag – <span class="hl">vi hjælper året rundt.</span>', lead: 'Det hurtigste er at ringe. Fanger du os ikke, er vi sikkert ude hos en kunde – læg en besked eller send en mail, så vender vi tilbage.', logoArt: true })}
 <section><div class="wrap split top">
+  <figure class="photo">${IMG.telefon({ sizes: '(max-width:860px) 90vw, 40vw' })}</figure>
   <div>
-    <figure class="photo" style="max-width:24rem">${IMG.telefon({ sizes: '(max-width:860px) 90vw, 24rem' })}</figure>
-    <h3 class="mt">${TEL}</h3>
-    <p><a href="mailto:${MAIL}">${MAIL}</a><br>CVR-nr. ${CVR}</p>
-    <ul class="tags">${[...AREAS, 'Sydsjælland'].map(a => `<li>${ico('pin')}${a}</li>`).join('')}</ul>
+    <p class="eyebrow">${ico('phone')}Ring til os</p>
+    <a class="bigtel" href="${TEL_HREF}">${ico('phone')}${TEL}</a>
+    <p class="lead"><a href="mailto:${MAIL}">${MAIL}</a><br>CVR-nr. ${CVR}</p>
     <h3 class="mt">Gør opkaldet nemt</h3>
     <ul class="iconlist"><li>${ico('eye')}Hvad ser eller hører du – og hvor?</li><li>${ico('clock')}Hvor længe har det stået på?</li><li>${ico('home')}Bolig, sommerhus, landbrug eller erhverv?</li><li>${ico('search')}Tag gerne et billede, du kan sende</li></ul>
+    <ul class="tags">${[...AREAS, 'Sydsjælland'].map(a => `<li>${ico('pin')}${a}</li>`).join('')}</ul>
   </div>
-  <form class="calc" name="kontakt" method="POST" action="/tak/" data-netlify="true" netlify-honeypot="website">
-    <input type="hidden" name="form-name" value="kontakt">
-    <div class="calc-head">${ico('mail')}<div><h3>Send en besked</h3><p>Vi svarer hurtigst muligt.</p></div></div>
-    <p class="hp"><label>Udfyld ikke dette felt <input name="website" tabindex="-1" autocomplete="off"></label></p>
-    <div class="form-grid">
-      <div><label for="f-navn">Navn</label><input id="f-navn" type="text" name="navn" required autocomplete="name"></div>
-      <div><label for="f-tlf">Telefon</label><input id="f-tlf" type="tel" name="telefon" required autocomplete="tel"></div>
-      <div><label for="f-mail">E-mail</label><input id="f-mail" type="email" name="email" autocomplete="email"></div>
-      <div><label for="f-by">Postnr. og by</label><input id="f-by" type="text" name="by" autocomplete="address-level2"></div>
-      <div class="full"><label for="f-emne">Hvad drejer det sig om?</label><select id="f-emne" name="emne">${pests.map(p => `<option>${p.nav}</option>`).join('')}<option>Naturpleje / rydning</option><option>Vintertjeneste</option><option>Droneinspektion</option><option>Andet</option></select></div>
-      <div class="full"><label for="f-besked">Besked</label><textarea id="f-besked" name="besked" required placeholder="Fortæl kort, hvad du oplever"></textarea></div>
-      <div class="full"><button class="btn btn-y" type="submit">Send besked ${ico('arrow')}</button><p class="small muted" style="margin:.9rem 0 0">Dine oplysninger bruges kun til at besvare din henvendelse.</p></div>
-    </div>
-  </form>
 </div></section>`,
 });
 
