@@ -447,3 +447,45 @@ h1,h2{line-height:1.08}
 .page-head-slim{padding:clamp(1.1rem,2.5vw,1.8rem) 0}
 .page-head-slim .wrap{grid-template-columns:1fr}
 .page-head-slim h1{max-width:none;white-space:nowrap;font-size:clamp(1.1rem,4.6vw,4rem);margin:0}
+/* Spring-links i sidehovedet på skadedyrssiderne */
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:1.6rem}
+.jump b{background:var(--yellow);color:var(--ink);border:var(--bd);border-radius:999px;padding:.3rem .9rem;font-family:var(--disp);font-weight:800;font-size:1.15rem;line-height:1.2;margin-right:.4rem}
+.jump a{border:1.5px solid rgba(251,246,228,.45);border-radius:999px;padding:.3rem .9rem;text-decoration:none;font-weight:600;font-size:.93rem}
+.jump a:hover{background:var(--cream);color:var(--ink)}
+/* ---------- Mobil ---------- */
+.trust .wrap>div{min-width:0}
+@media(max-width:820px){
+  .topbar .wrap>span{display:none}
+  .hero h1,.page-head:not(.page-head-slim) h1{max-width:none;text-wrap:wrap}
+}
+@media(max-width:860px){.trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){
+  .hero h1,.page-head:not(.page-head-slim) h1{font-size:clamp(2.2rem,10.5vw,2.8rem)}
+  .page-head{padding:1.4rem 0 2rem}
+  .page-head .crumbs{margin-bottom:.8rem}
+  .cta-row{gap:.7rem;margin-top:1.4rem}
+  .cta-row .btn{flex:1 1 auto;justify-content:center}
+  .trust div{gap:.6rem;font-size:.82rem}
+  .trust .ico{width:2.2rem;height:2.2rem;flex:none}
+  .trust b{font-size:1.05rem;overflow-wrap:anywhere}
+  .jump{margin-top:1.2rem;gap:.4rem}
+  .jump b{font-size:1.05rem}
+}
+@media(max-width:440px){
+  .site-head .wrap{gap:.6rem}
+  .brand{min-width:0;flex:0 1 auto}
+  .brand b{font-size:1.2rem;line-height:.95}
+  .brand b i{display:block}
+  .nav-toggle{flex:none}
+}
+.trust span{min-width:0;hyphens:auto;overflow-wrap:anywhere}
+@media(max-width:820px){.page-head-slim h1{font-size:6.2vw}}
+.pcard .bd{min-width:0}
+.pcard h3{overflow-wrap:break-word;hyphens:manual}
+@media(max-width:520px){
+  .chain{flex-wrap:nowrap;gap:.3rem;align-items:flex-start}
+  .chain figure{flex:1 1 0;min-width:0;font-size:.78rem;letter-spacing:.02em}
+  .chain img{width:100%;max-width:6rem;height:auto;aspect-ratio:1;padding:.4rem}
+  .chain .ico{width:1.2rem;height:1.2rem;flex:none;margin-top:2rem}
+  .calc .btn{white-space:normal;text-wrap:balance}
+}

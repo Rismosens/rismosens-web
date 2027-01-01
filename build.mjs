@@ -214,7 +214,7 @@ const faqHtml = (faq) => `<div class="faq">${faq.map(([q, a]) => `<details><summ
 const faqSchema = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } })) });
 const callBox = (t = 'Er du i tvivl?') => `<div class="box dk"><h3>${t}</h3><p class="small" style="opacity:.85">En kort snak afklarer det meste. Du får en ærlig vurdering og en pris, før arbejdet begynder.</p><a class="btn btn-y" href="${TEL_HREF}">${ico('phone')}${TEL}</a></div>`;
 const promise = `<div class="box"><h3>Vores løfter</h3><ul class="checks" style="margin:0"><li>Autoriseret skadedyrsbekæmper</li><li>Ingen gift i naturen eller vandmiljøet</li><li>Sikkert for børn og kæledyr</li><li>Klar pris, før vi går i gang</li></ul></div>`;
-const pestGrid = () => `<div class="pgrid">${pests.map(p => `<a class="pcard" href="/${p.slug}/" style="--c:${PX[p.slug].c}"><span class="price">${p.from}</span><div class="top">${ill(PX[p.slug].ill, 256)}</div><div class="bd"><h3>${p.nav}</h3><p>${p.teaser}</p><span class="more">Se tegn og pris ${ico('arrow')}</span></div></a>`).join('')}</div>`;
+const pestGrid = () => `<div class="pgrid">${pests.map(p => `<a class="pcard" href="/${p.slug}/" style="--c:${PX[p.slug].c}"><span class="price">${p.from}</span><div class="top">${ill(PX[p.slug].ill, 256)}</div><div class="bd"><h3>${p.nav.replace('processionsspinder', 'processions&shy;spinder')}</h3><p>${p.teaser}</p><span class="more">Se tegn og pris ${ico('arrow')}</span></div></a>`).join('')}</div>`;
 const dragHint = `<p class="hint-row">${ico('drag')}Træk i håndtaget</p>`;
 const clickHint = (t = 'Klik for at vælge') => `<p class="hint-row">${ico('click')}${t}</p>`;
 const slider = (id, name, label, min, max, val, { step = 1, suffix = '', hint = '' } = {}) => `<div class="field"><label for="${id}">${label} <output for="${name}"${suffix ? ` data-suffix="${suffix}"` : ''}></output></label><div class="slide"><input id="${id}" type="range" name="${name}" min="${min}" max="${max}" step="${step}" value="${val}"></div>${hint ? `<p class="hint">${hint}</p>` : ''}</div>`;
@@ -366,20 +366,10 @@ const compare = `<div class="compare">
 const chain = `<div class="chain" aria-label="Sådan vandrer rottegift gennem fødekæden"><figure>${ill('rotte', 256)}<figcaption>Rotten æder giften</figcaption></figure>${ico('arrow')}<figure>${ill('ugle', 256)}<figcaption>Uglen æder rotten</figcaption></figure>${ico('arrow')}<figure>${ill('raev', 256)}<figcaption>Ræven tager resten</figcaption></figure></div>`;
 
 /* ---------- Forside ---------- */
-const homeFaq = [
-  ['Hvad koster skadedyrsbekæmpelse?', 'De fleste opgaver koster mellem 1.200 og 2.000 kr. Rotte- og musebekæmpelse koster 1.500 kr., et hvepsebo fjernes for 1.200 kr., og muldvarpebekæmpelse koster 1.500 kr. for haver op til 1.500 m². Se hele <a href="/priser/">prislisten for 2027</a>.'],
-  ['Bruger I gift?', 'Der kommer ingen gift i naturen eller vandmiljøet. Rotter, mus, muldvarpe, mosegrise og husmår bekæmpes med fælder, regulering og sikring af bygningen i stedet for udlagt gift. Læs mere om <a href="/giftfri-metode/">metoden</a>.'],
-  ['Hvilke områder dækker Rismosens Pest Control?', 'Vi kører i Vordingborg, Nyråd, Ørslev, Præstø, på Møn og i resten af Sydsjælland. Er du i tvivl, om du bor inden for området, så ring på 50 50 14 95.'],
-  ['Skal jeg anmelde rotter til kommunen?', 'Ja. Ser du rotter eller tegn på rotter, har du pligt til at anmelde det til din kommune. Vi kan hjælpe med bekæmpelse, inspektion og ikke mindst med at sikre bygningen, så de ikke kommer igen.'],
-  ['Er behandlingen sikker for børn og kæledyr?', 'Ja. Netop fordi der ikke lægges gift ud i naturen, er der ingen risiko for, at hunden, katten eller børnene får fat i det.'],
-  ['Hvor hurtigt kan I komme?', 'Hurtig udrykning er en del af servicen. Ring, så aftaler vi et tidspunkt – akutte problemer som hvepsebo ved en terrassedør kommer forrest i køen.'],
-];
-const marq = [...pests.map(p => p.nav), 'Naturpleje', 'Snerydning', 'Droneinspektion'];
 
 page({
   path: '/', title: 'Rismosens Pest Control – Skadedyrsbekæmper i Vordingborg og på Sydsjælland',
   desc: 'Autoriseret skadedyrsbekæmper i Vordingborg, Præstø, Møn og på Sydsjælland. Rotter, mus, hvepsebo, muldvarpe, myrer og husmår – uden gift i naturen. Ring 50 50 14 95.',
-  schema: [faqSchema(homeFaq)],
   body: `
 <section class="hero">
   <div class="wrap hero-grid">
@@ -411,7 +401,6 @@ ${quickForm}
   <div>${ico('noPoison')}<span><b>Ingen gift</b>i natur og vandmiljø</span></div>
   <div>${ico('tag')}<span><b>Faste priser</b>du kender på forhånd</span></div>
 </div></section>
-<div class="marquee" aria-hidden="true"><div>${[0, 1].map(() => marq.map(m => `<span>${m}</span>`).join('')).join('')}</div></div>
 
 <section id="skadedyr">
   <div class="wrap">
@@ -440,92 +429,7 @@ ${quickForm}
   </div>
 </section>
 
-<section class="dark">${grass}
-  <div class="wrap">
-    <div class="split">
-      <div>
-        <p class="eyebrow">${ico('noPoison')}Vores overbevisning</p>
-        <h2>Gift forsvinder ikke, <span class="hl2">bare fordi rotten gør.</span></h2>
-        <p class="lead">Den vandrer videre – til uglen, ræven, katten og åen. Derfor arbejder vi uden gift i naturen og vandmiljøet. Udendørs regulerer vi rotter med luftriffel og termisk sigte: hurtigt, humant og præcist. Muldvarpe, mosegrise og husmår fanges i fælder.</p>
-        <div class="cta-row"><a class="btn btn-y" href="/giftfri-metode/">${ico('leaf')}Læs om metoden</a></div>
-      </div>
-      <figure class="photo">${IMG.rotter()}</figure>
-    </div>
-    ${chain}
-    ${compare}
-  </div>
-</section>
-
-<section class="yel stats"><div class="wrap">
-  <div><b>0 g</b><span>gift lagt ud i naturen</span></div>
-  <div><b>9+</b><span>skadedyr, vi bekæmper</span></div>
-  <div><b>1.200 kr.</b><span>faste priser fra</span></div>
-  <div><b>24/7</b><span>vinterberedskab nov.–marts</span></div>
-</div></section>
-
-<section>
-  <div class="wrap">
-    <div class="sec-head c"><p class="eyebrow">${ico('calc')}Prøv selv</p><h2>To rotter er <span class="hl">aldrig bare to rotter.</span></h2><p class="lead">En rotte kan få unger, når den er tre måneder gammel. Se, hvad der sker, hvis du venter.</p></div>
-    ${ratCalc}
-  </div>
-</section>
-
-<section class="tint">${grass}
-  <div class="wrap">
-    <div class="guar">
-      ${seal('Fangst-<br>garanti', 'FANGSTGARANTI PÅ MULDVARP • RISMOSENS PEST CONTROL • ')}
-      <div><p class="eyebrow">${ico('badge')}Vores garanti</p><h2>Har du muldvarp i haven, <span class="hl">garanterer vi fangst.</span></h2><p class="lead">Vi sætter fælder direkte i de aktive gange. Skånsomt, uden gift og gas i din jord – og haven kan bruges, som den plejer, imens.</p><div class="cta-row"><a class="btn btn-g" href="/muldvarp-og-mosegrise/">Se muldvarpebekæmpelse ${ico('arrow')}</a></div></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">${ico('plus')}Fra skadedyr til naturpleje</p><h2>Vi klarer også det, der gror – <span class="hl">og det, der falder.</span></h2><p class="lead">Mange begynder med et hvepsebo og ender med at ringe, når brombærrene har overtaget skellet, eller sneen lukker indkørslen.</p></div>
-    <div class="cards">
-      <a class="card" href="/naturpleje/">${IMG.klipper({ sizes: '(max-width:900px) 100vw, 33vw' })}<div class="bd"><h3>Rydning og naturpleje</h3><p>Fjernstyret slagleklipper på bælter til græs, brombær, krat og siv – også hvor det er stejlt og vådt.</p><span class="more">Fra 800 kr./time ${ico('arrow')}</span></div></a>
-      <a class="card" href="/vintertjeneste/">${IMG.sne({ sizes: '(max-width:900px) 100vw, 33vw' })}<div class="bd"><h3>Vintertjeneste</h3><p>Snerydning, saltning og grusning med ATV og sneslynge. Beredskab døgnet rundt fra 1. november til 31. marts.</p><span class="more">Parcelhus fra 1.000 kr. ${ico('arrow')}</span></div></a>
-      <a class="card" href="/naturpleje/#drone">${IMG.drone({ sizes: '(max-width:900px) 100vw, 33vw' })}<div class="bd"><h3>Drone og sprøjtning</h3><p>Inspektion fra luften af tage og arealer. Og S2-autoriseret sprøjtning af ukrudt, svampe og skadedyr.</p><span class="more">Droneinspektion 2.000 kr. ${ico('arrow')}</span></div></a>
-    </div>
-  </div>
-</section>
-
-<section class="dark">${grass}
-  <div class="wrap split top">
-    <div>
-      <p class="eyebrow">${ico('pin')}Hvor arbejder vi?</p>
-      <h2>Lokalt – <span class="hl2">derfor hurtigt fremme.</span></h2>
-      <p class="lead">Vi kører dagligt i ${AREAS.slice(0, 4).join(', ')} og på Møn – og i omegnen, når der er brug for det.</p>
-      <ul class="tags">${[...AREAS, 'Sydsjælland'].map(a => `<li>${ico('pin')}${a}</li>`).join('')}</ul>
-    </div>
-    <ul class="iconlist two">
-      <li>${ico('home')}Parcelhuse og villaer</li><li>${ico('cabin')}Sommerhuse</li>
-      <li>${ico('barn')}Landbrug, stalde og lader</li><li>${ico('factory')}Lagerhaller og erhverv</li>
-      <li>${ico('recycle')}Genbrugspladser</li><li>${ico('horse')}Rideskoler</li>
-      <li>${ico('sprout')}Planteskoler</li><li>${ico('deer')}Dyrehaver og zoo</li>
-      <li>${ico('school')}Institutioner</li><li>${ico('users')}Boligforeninger</li>
-    </ul>
-  </div>
-</section>
-
-<section>
-  <div class="wrap split">
-    <figure class="photo g">${IMG.portraet()}</figure>
-    <div>
-      <p class="eyebrow">${ico('heart')}Hvem er vi?</p>
-      <h2>Når du ringer, <span class="hl">får du fat i os.</span></h2>
-      <p class="lead">Rismosens Pest Control er ikke et callcenter. Vi er et lille, lokalt firma – med autorisationen i orden, respekt for naturen og en telefon, vi selv tager.</p>
-      <ul class="checks"><li>Professionel og diskret service</li><li>Effektive og lovlige bekæmpelsesmetoder</li><li>Høj kvalitet – hver gang</li></ul>
-    </div>
-  </div>
-</section>
-
-<section class="tint">${grass}
-  <div class="wrap narrow">
-    <div class="sec-head c"><p class="eyebrow">${ico('search')}Ofte stillede spørgsmål</p><h2>Godt at vide, <span class="hl">før du ringer.</span></h2></div>
-    ${faqHtml(homeFaq)}
-  </div>
-</section>`,
+`,
 });
 
 /* ---------- Skadedyr: oversigt + undersider ---------- */
