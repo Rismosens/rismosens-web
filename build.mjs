@@ -435,7 +435,7 @@ ${quickForm}
 /* ---------- Skadedyr: oversigt + undersider ---------- */
 // Film i sidehovedet: fire korte scener med forskellige skadedyr, i sløjfe.
 const pestFilm = `<figure class="film"><video autoplay muted loop playsinline preload="metadata" poster="/assets/video/skadedyrsfilm.jpg" width="1280" height="720" aria-label="Film: rotter, hvepse, muldvarpe og husmår"><source src="/assets/video/skadedyrsfilm.webm" type="video/webm"><source src="/assets/video/skadedyrsfilm.mp4" type="video/mp4"></video>
-  <figcaption class="sr">Rotter på loftet og i væggene, hvepse under tagudhænget, muldvarpe i græsplænen og husmår på taget om natten.</figcaption>
+  <figcaption class="sr">Rotter, hvepse, muldvarpe og husmår.</figcaption>
 </figure>`;
 
 page({
