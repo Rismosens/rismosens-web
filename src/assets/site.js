@@ -209,3 +209,23 @@
     show('start');
   });
 })();
+
+/* "Powered by Netlify"-skiltet (indsættes udefra) skal ligge bag Ring-knappen, ikke ovenpå. */
+(function () {
+  var own = '.topbar,.site-head,main,.site-foot,.callbar';
+  function isBadge(el) {
+    if (el.nodeType !== 1 || el.matches('script,style,link') || el.closest(own)) return false;
+    var t = (el.textContent || '') + ' ' + (el.getAttribute('aria-label') || '') + ' ' + (el.getAttribute('title') || '') + ' ' + (el.id || '') + ' ' + el.className;
+    if (/netlify/i.test(t)) return true;
+    if (el.querySelector && el.querySelector('a[href*="netlify"],img[src*="netlify"],img[alt*="Netlify" i],iframe[src*="netlify"]')) return true;
+    return el.shadowRoot ? /netlify/i.test(el.shadowRoot.innerHTML) : false;
+  }
+  function demote() {
+    [].forEach.call(document.body.children, function (el) {
+      if (isBadge(el)) el.style.setProperty('z-index', '1', 'important');
+    });
+  }
+  demote();
+  new MutationObserver(demote).observe(document.body, { childList: true });
+  addEventListener('load', demote);
+})();

@@ -489,3 +489,6 @@ h1,h2{line-height:1.08}
   .chain .ico{width:1.2rem;height:1.2rem;flex:none;margin-top:2rem}
   .calc .btn{white-space:normal;text-wrap:balance}
 }
+/* Ring-knapperne skal altid ligge øverst – også over skilte, der indsættes udefra */
+.callbar{z-index:2147483647}
+.site-head{z-index:2147483646}
