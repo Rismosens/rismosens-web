@@ -401,7 +401,6 @@ page({
     <figure class="hero-photo">
       ${seal('Ingen<br>gift i<br>naturen')}
       ${IMG.hero({ eager: true, sizes: '(max-width:900px) 90vw, 40vw' })}
-      <div class="float">${logo}<div><b>Autoriseret</b>skadedyrsbekæmper – lokalt på Sydsjælland</div></div>
     </figure>
   </div>
 </section>

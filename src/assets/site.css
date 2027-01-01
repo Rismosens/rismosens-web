@@ -427,3 +427,7 @@ h1,h2{line-height:1.08}
 .cta .cta-logo{width:120px;margin-bottom:.9rem;transform:rotate(-3deg)}
 @media(max-width:800px){.cta .cta-logo{display:none}.cta .right{align-items:flex-start}}
 .hero-photo .float .mark{width:2.8rem;height:2.8rem;max-width:none;aspect-ratio:1;object-fit:contain;border:0;border-radius:0;margin:0;position:static;filter:none}
+.hero-photo::before{display:none}
+.hero-photo .seal{left:auto;right:-1.6rem;top:12%;width:12rem;height:12rem}
+.hero-photo .seal b{font-size:1.55rem}
+@media(max-width:900px){.hero-photo .seal{right:-.6rem;width:9rem;height:9rem}.hero-photo .seal b{font-size:1.15rem}}
