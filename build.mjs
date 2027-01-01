@@ -158,7 +158,7 @@ function layout({ path, title, desc, body, schema = [], crumbs }) {
 <div class="topbar"><div class="wrap"><div class="l"><span>${ico('bolt')}Hurtig udrykning på hele Sydsjælland</span><span>${ico('noPoison')}Ingen gift i naturen</span><span>${ico('paw')}Sikkert for børn og kæledyr</span></div><span>${ico('phone')}Ring <a href="${TEL_HREF}">${TEL}</a></span></div></div>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Rismosens Pest Control – forside">${logo}<div><b>Rismosens <i>Pest Control</i></b><span>Autoriseret skadedyrsbekæmper</span></div></a>
+    <a class="brand brand-badge" href="/" aria-label="Rismosens Pest Control – forside"><img src="/assets/logo/badge-320.webp" srcset="/assets/logo/badge-160.webp 160w, /assets/logo/badge-320.webp 320w" sizes="110px" alt="Rismosens Pest Control – din autoriserede skadedyrsbekæmper" width="110" height="121"></a>
     <button class="nav-toggle btn btn-sm" aria-expanded="false" aria-controls="nav">${ico('menu')}<span>Menu</span></button>
     <nav class="nav" id="nav" aria-label="Hovedmenu">
       ${NAV.map(([p, n]) => `<a href="${p}"${cur(p)}>${n}</a>`).join('\n      ')}
