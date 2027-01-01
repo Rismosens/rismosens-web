@@ -584,19 +584,19 @@ ${p.slug === 'rottebekaempelse' ? `<section class="tint">${grass}<div class="wra
 // Animeret infografik ("film") i sidehovedet: fem scener á 4 sekunder, der kører i sløjfe.
 const igI = (n, cls) => `<img class="${cls}" src="/assets/ill/${n}-256.webp" alt="" width="256" height="256">`;
 const igDot = '<span class="ig-dot" aria-hidden="true"></span>';
-const giftFilm = `<figure class="ig" data-film aria-label="Animeret infografik: Sådan vandrer rottegift gennem fødekæden – og hvad vi gør i stedet">
+const giftFilm = `<figure class="ig" aria-label="Animeret infografik: Sådan vandrer rottegift gennem fødekæden – og hvad vi gør i stedet">
   <div class="ig-stage" aria-hidden="true">
     <div class="ig-s s1">
-      <div class="ig-row">${igI('rotte', 'ig-an ig-walk')}<div class="ig-bait">${igDot}<b>Gift</b></div></div>
+      <div class="ig-row"><div class="ig-wrap ig-run">${igI('rotte', 'ig-an ig-hop')}<span class="ig-dot ig-got" aria-hidden="true"></span></div><div class="ig-bait"><span class="ig-dot ig-eaten" aria-hidden="true"></span><b>Gift</b></div></div>
       <p class="ig-cap"><b>1</b>Rotten æder giften</p>
     </div>
     <div class="ig-s s2">
       <div class="ig-days">${[1, 2, 3, 4, 5].map(d => `<span style="--d:${d}">Dag ${d}</span>`).join('')}</div>
-      <div class="ig-row"><div class="ig-wrap">${igI('rotte', 'ig-an ig-sick')}${igDot}</div></div>
+      <div class="ig-row"><div class="ig-wrap ig-stagger">${igI('rotte', 'ig-an ig-fade')}${igDot}<svg class="ig-dizzy" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 20c0-3 4-3 4 0s-8 5-8-1 12-8 13 1-14 12-17 1" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div></div>
       <p class="ig-cap"><b>2</b>Giften virker langsomt – rotten lever i dagevis, sløv og nem at fange</p>
     </div>
     <div class="ig-s s3">
-      <div class="ig-row"><div class="ig-wrap">${igI('rotte', 'ig-an ig-sick')}${igDot}</div><div class="ig-wrap ig-swoop">${igI('ugle', 'ig-an')}<span class="ig-dot ig-late" aria-hidden="true"></span></div></div>
+      <div class="ig-row"><div class="ig-wrap">${igI('rotte', 'ig-an ig-prey')}<span class="ig-dot ig-jump" aria-hidden="true"></span></div><div class="ig-wrap"><span class="ig-shadow" aria-hidden="true"></span><div class="ig-swoop">${igI('ugle', 'ig-an ig-flap')}</div></div></div>
       <p class="ig-cap"><b>3</b>Uglen tager den svækkede rotte – og får giften med</p>
     </div>
     <div class="ig-s s4">
@@ -614,7 +614,6 @@ const giftFilm = `<figure class="ig" data-film aria-label="Animeret infografik: 
       <p class="ig-cap"><b>5</b>Derfor gør vi det anderledes</p>
     </div>
   </div>
-  <div class="ig-ui"><button type="button" class="ig-btn" data-film-toggle aria-pressed="false" aria-label="Pause animationen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="pl" d="M7 4l13 8-13 8z"/></svg></button><div class="ig-bar"><i></i></div><span class="ig-time">0:20</span></div>
   <figcaption class="sr">Rotten æder giften. Giften virker langsomt, så rotten lever i dagevis og er nem at fange. Uglen tager rotten og får giften med. Giften vandrer videre gennem fødekæden og ud i vandmiljøet. Derfor bruger vi fælder, regulering og sikring – 0 gram gift i naturen.</figcaption>
 </figure>`;
 

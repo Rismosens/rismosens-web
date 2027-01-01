@@ -208,13 +208,4 @@
     }
     show('start');
   });
-  // Infografik-film: pause/afspil
-  $$('[data-film]').forEach(function (f) {
-    var b = $('[data-film-toggle]', f); if (!b) return;
-    b.addEventListener('click', function () {
-      var p = f.classList.toggle('paused');
-      b.setAttribute('aria-pressed', p ? 'true' : 'false');
-      b.setAttribute('aria-label', p ? 'Afspil animationen' : 'Pause animationen');
-    });
-  });
 })();
