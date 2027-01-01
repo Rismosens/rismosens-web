@@ -1,6 +1,7 @@
 // Statisk site-generator for Rismosens Pest Control. Ingen afhængigheder.
 // Kør: node build.mjs  →  skriver det færdige site til dist/
-import { mkdirSync, writeFileSync, rmSync, cpSync } from 'node:fs';
+import { mkdirSync, writeFileSync, rmSync, cpSync, readFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pests } from './src/pests.mjs';
@@ -831,8 +832,15 @@ page({
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 cpSync(join(root, 'src/assets'), join(out, 'assets'), { recursive: true });
+// Cache-busting: alle /assets/-adresser får ?v=<hash af indholdet>, så browsere
+// aldrig viser gammel CSS, JS eller gamle billeder efter en opdatering.
+const hash = createHash('sha1');
+for (const f of readdirSync(join(root, 'src/assets'), { recursive: true, withFileTypes: true }).filter(f => f.isFile()).map(f => join(f.parentPath, f.name)).sort()) hash.update(f).update(readFileSync(f));
+const V = hash.digest('hex').slice(0, 10);
+const bust = t => t.replace(/(\/assets\/[\w\-./]+\.(?:css|js|webp|jpg|png|woff2))(?!\?)/g, `$1?v=${V}`);
+for (const f of ['site.css', 'site.js']) writeFileSync(join(out, 'assets', f), bust(readFileSync(join(out, 'assets', f), 'utf8')));
 for (const p of pages) {
-  let html = layout(p);
+  let html = bust(layout(p));
   if (p.noindex) html = html.replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"');
   const file = p.path.endsWith('.html') ? join(out, p.path) : join(out, p.path, 'index.html');
   mkdirSync(dirname(file), { recursive: true });
