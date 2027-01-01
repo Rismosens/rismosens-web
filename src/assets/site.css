@@ -496,14 +496,22 @@ h1,h2{line-height:1.08}
   .c h2 .hl,.sec-head.c h2 .hl{margin-inline:auto}
 }
 
-/* Vinter: sne i bunden af sidehovedet, som en ATV rydder væk */
-.page-head.has-plow{--aw:clamp(8rem,15vw,12rem);--sh:calc(var(--aw)*.25);padding-bottom:calc(clamp(2.5rem,5vw,4rem) + var(--sh))}
-.plow{position:absolute;inset:auto 0 0 0;height:var(--aw);pointer-events:none;overflow:hidden}
-.plow-win{position:absolute;left:0;bottom:0;height:var(--sh);width:calc(100vw + var(--aw)*.82);overflow:hidden;transform:translateX(calc(var(--aw)*-.82));animation:plow-win 6.5s cubic-bezier(.42,0,.85,1) 1s forwards}
-.plow-snow{position:absolute;left:calc(var(--aw)*.82);bottom:0;width:100vw;height:100%;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22400%22%20height%3D%2260%22%20viewBox%3D%220%200%20400%2060%22%3E%3Cpath%20d%3D%22M0%2C16%20Q20%2C2%2045%2C12%20Q60%2C4%2080%2C10%20Q105%2C-2%20130%2C12%20Q150%2C6%20170%2C14%20Q195%2C2%20225%2C11%20Q245%2C5%20262%2C13%20Q290%2C0%20318%2C12%20Q340%2C5%20360%2C13%20Q380%2C6%20400%2C16%20V60%20H0%20Z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M0%2C46%20Q30%2C36%2060%2C44%20Q90%2C32%20130%2C42%20Q170%2C34%20200%2C46%20Q240%2C36%20280%2C44%20Q320%2C32%20360%2C42%20Q385%2C38%20400%2C46%20V60%20H0Z%22%20fill%3D%22%23d6eaf7%22/%3E%3Cpath%20d%3D%22M24%2C27%20q13%2C-7%2026%2C0%20M96%2C24%20q16%2C-8%2030%2C1%20M178%2C29%20q12%2C-6%2024%2C0%20M250%2C26%20q15%2C-8%2030%2C0%20M330%2C27%20q12%2C-6%2024%2C1%22%20fill%3D%22none%22%20stroke%3D%22%23cfe4f3%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M0%2C16%20Q20%2C2%2045%2C12%20Q60%2C4%2080%2C10%20Q105%2C-2%20130%2C12%20Q150%2C6%20170%2C14%20Q195%2C2%20225%2C11%20Q245%2C5%20262%2C13%20Q290%2C0%20318%2C12%20Q340%2C5%20360%2C13%20Q380%2C6%20400%2C16%22%20fill%3D%22none%22%20stroke%3D%22%23a9cde6%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 0 100%/auto 100% repeat-x;animation:plow-snow 6.5s cubic-bezier(.42,0,.85,1) 1s forwards}
-.plow-atv{position:absolute;left:0;bottom:calc(var(--aw)*-.015);width:var(--aw);transform:translateX(-100%);animation:plow-atv 6.5s cubic-bezier(.42,0,.85,1) 1s forwards}
-.plow-atv img{display:block;width:100%;height:auto;transform-origin:50% 100%;animation:plow-bob .34s ease-in-out 1s 20}
-@keyframes plow-win{to{transform:translateX(calc(100vw + var(--aw)*.18))}}
-@keyframes plow-snow{to{transform:translateX(calc(-100vw - var(--aw)))}}
-@keyframes plow-atv{to{transform:translateX(100vw)}}
-@keyframes plow-bob{50%{transform:translateY(-1.2%) rotate(-.5deg)}}
+/* Vinter: sne i bunden af sidehovedet, som en ATV med skovl rydder væk (SVG-animation i sløjfe) */
+.page-head.has-plow{position:relative;--aw:clamp(11.5rem,22vw,18rem);--sh:calc(var(--aw)*.105);padding-bottom:calc(clamp(2.5rem,5vw,4rem) + var(--aw)*.3)}
+.plow{position:absolute;inset:auto 0 0 0;height:calc(var(--aw)*.56);pointer-events:none;overflow:hidden;container-type:inline-size}
+.plow-snow{position:absolute;left:0;right:0;bottom:0;height:var(--sh);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='44' preserveAspectRatio='none'%3E%3Cpath d='M0 44V12c20-8 40-10 62-4s40 8 60 2 44-10 70-2 44 8 62 2 32-6 46 2v32z' fill='%23fff'/%3E%3Cpath d='M0 44V34c40-8 70 4 110 0s70-10 110-2 50 4 80 0v12z' fill='%23dce8f1'/%3E%3C/svg%3E") repeat-x left bottom/calc(var(--sh)*6.8) 100%;clip-path:inset(0 0 0 calc(12cqw + var(--aw)*.8));animation:plow-snow 17s linear infinite}
+.plow-atv{position:absolute;left:0;bottom:calc(var(--aw)*-.034);width:var(--aw);transform:translateX(12cqw);animation:plow-atv 17s linear infinite}
+.plow-atv svg{display:block;width:100%;height:auto;overflow:visible}
+.plow-atv svg *{transform-box:view-box}
+.pw{transform-box:fill-box!important;transform-origin:center;animation:pw .55s linear infinite}
+.pbody,.prider{animation:pbob .42s ease-in-out infinite}
+.prider{animation-delay:-.08s}
+.ppile{transform-origin:328px 201px;animation:ppile 2.4s ease-in-out infinite}
+.psp{opacity:0;animation:psp 1.25s cubic-bezier(.2,.6,.5,1) var(--d) infinite}
+.pkk{opacity:0;animation:psp .9s ease-out var(--d) infinite}
+@keyframes plow-atv{0%{transform:translateX(calc(var(--aw)*-1.1))}72%,100%{transform:translateX(100cqw)}}
+@keyframes plow-snow{0%{clip-path:inset(0 0 0 calc(var(--aw)*-.3));transform:none}72%{clip-path:inset(0 0 0 calc(100cqw + var(--aw)*.8));transform:none}72.01%,76%{clip-path:inset(0 0 0 0);transform:translateY(105%)}96%,100%{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes pw{to{transform:rotate(360deg)}}
+@keyframes pbob{50%{transform:translateY(-2.2px) rotate(-.5deg)}}
+@keyframes ppile{0%,100%{transform:scale(.85,.7)}45%{transform:scale(1.25,1.3)}70%{transform:scale(1,.9)}}
+@keyframes psp{0%{opacity:0;transform:none}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 70px))}}
